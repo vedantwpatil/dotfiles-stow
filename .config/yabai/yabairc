@@ -1,5 +1,14 @@
 # Default loads transparency
-sudo yabai --load-sa
+# WORKAROUND (macOS 27): disabled, yabai 7.1.25 scripting addition breaks Dock space switching on
+# macOS 27 (native "Switch to Desktop N" shortcuts stop working).
+# Re-enable once yabai supports macOS 27: https://github.com/asmvik/yabai/issues/2800
+# sudo yabai --load-sa
+
+# WORKAROUND (macOS 27): restart Dock after a display is added/removed, else its
+# Option+N desktop list stays stale. Remove with the load-sa note above once
+# yabai/macOS fix this; see docs/roadmap.md.
+yabai -m signal --add event=display_added   action="$HOME/.config/yabai/restart-dock.sh"
+yabai -m signal --add event=display_removed action="$HOME/.config/yabai/restart-dock.sh"
 
 # global settings
 yabai -m config mouse_follows_focus off

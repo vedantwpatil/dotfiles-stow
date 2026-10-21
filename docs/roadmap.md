@@ -1,5 +1,53 @@
 # Roadmap / decision log
 
+## macOS 27: Option+N workarounds, remove when fixed (2026-10-21)
+
+Two independent macOS 27 (27.0.1) problems break the native Option+1-5
+"Switch to Desktop N" shortcuts. Each has one workaround in
+`.config/yabai/`; both are tagged `WORKAROUND (macOS 27)` so
+`grep -rn "WORKAROUND (macOS 27)" ~/dotfiles/.config/yabai` lists everything
+to undo. Details of the first are in the 2026-10-13 section below.
+
+### 1. yabai scripting addition vs the macOS 27 Dock
+
+- **Workaround:** `sudo yabai --load-sa` commented out in `yabairc`.
+- **Cost:** `space --focus/--create`, `window --space` and the `space=5` rules
+  do nothing (rc=0, no error). Switching spaces is native Option+N only.
+- **Remove when:** a yabai release supports macOS 27
+  (asmvik/yabai#2800). Then regenerate the sha256 in
+  `/private/etc/sudoers.d/yabai`, uncomment `load-sa`, and confirm Option+1-5
+  still switch desktops *before* keeping it. If they stop, revert.
+
+### 2. Dock desktop list goes stale after a display change
+
+- **Symptom:** after the display that owns spaces 1-5 is removed and re-added
+  (undock/redock), Option+1 and Option+2 work, Option+3-5 do nothing. The
+  symbolic hotkeys are intact; Dock's own list of switchable desktops is only
+  partly rebuilt. Waiting or opening Mission Control does not help, only
+  `killall Dock` does. yabai is not involved (same failure with it stopped).
+- **Reproduced (2026-10-20):** a software display (`CGVirtualDisplay`) made the
+  main display so macOS put spaces 1-5 on it and space 6 on the built-in, then
+  killed and restarted it. Without the handler: broken 4/4, always
+  `3MISS 5MISS 4MISS 2ok 5MISS 3MISS 1ok`. With the handler: fine 3/3 (Dock
+  pid changed each time). Disabling the built-in while a second display stays
+  up did *not* break it, so not every display change triggers this; why is
+  unexplained. Same cause also seen with a lone display disabled and restored.
+- **Workaround:** `restart-dock.sh`, registered in `yabairc` on yabai's
+  `display_added` and `display_removed` signals. It waits 3 s after the last
+  event (only the newest invocation survives) and runs `killall Dock`.
+  `display_changed` is deliberately not hooked: it may also fire when focus
+  moves between displays, which would restart Dock needlessly.
+- **Cost / limits:** Dock flickers about a second after each display change
+  and Mission Control state resets. Does nothing while yabai is not running.
+  Manual recovery without it: `killall Dock`.
+- **Remove when:** a macOS 27.x update fixes it. To test: comment out the two
+  `signal --add` lines in `yabairc`, `yabai --restart-service`, undock/redock a
+  few times, check Option+3-5 each time. If they always work, delete
+  `restart-dock.sh` and the signal lines.
+- **Open:** not yet confirmed on the physical MAG monitor, only on the virtual
+  display with the same event shape. If Option+3-5 still die after a real
+  dock, check `yabai -m signal --list`.
+
 ## Back to yabai (2026-10-13)
 
 Rift trial ([rift.md](rift.md)) dropped: too buggy. yabai + skhd live again.
@@ -13,11 +61,17 @@ Rift trial ([rift.md](rift.md)) dropped: too buggy. yabai + skhd live again.
   `layout-rift.sh` kept in the tree, unsourced.
 - Rift binary, `.config/rift/`, Brewfile entry untouched.
 
-**Open:** `/private/etc/sudoers.d/yabai` pins the sha256 of an older yabai
-binary, so `sudo yabai --load-sa` in `yabairc` fails until it is
-regenerated (needed after every yabai upgrade). Without the scripting
-addition `space --focus/--create`, `window --space` and the `space=5` rules
-do not work.
+**Resolved in place (2026-10-16), kept for history:**
+`/private/etc/sudoers.d/yabai` pins the sha256 of an older yabai binary, so
+`sudo yabai --load-sa` in `yabairc` failed until regenerated. Do **not**
+regenerate the hash and re-enable it on macOS 27: the yabai 7.1.25 payload
+does not match the macOS 27 Dock, and once injected it silently breaks the
+native Option+1-5 "Switch to Desktop" shortcuts until `killall Dock`.
+`load-sa` is now commented out in `yabairc` (upstream asmvik/yabai#2800);
+re-enable only after a yabai release that supports macOS 27. Cost of that:
+`space --focus/--create`, `window --space` and the `space=5` rules do not
+work. Native Option+N is unaffected by this (but see the 2026-10-21 section
+above: display changes can still stale it).
 
 ## Stow auto-symlink hook (2026-07-30)
 
