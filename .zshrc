@@ -337,6 +337,7 @@ alias bench='hyperfine'
 help() { tldr "$@" 2>/dev/null || man "$@" }
 
 # --- Personal ---
+alias ssh='ghostty +ssh --'
 alias rm='trash'
 alias realrm='/bin/rm'
 alias spt='spotify_player'
