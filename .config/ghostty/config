@@ -1,9 +1,18 @@
 # Font
 font-size = 15
 
+# Standard and readable 
 # font-family = JetBrains Mono NF 
+
+# Slight style and readable 
 font-family = CommitMono NF 
+
+# Sleek and readable
+# font-family = Geist Mono 
+
+# Stylized and readable
 # font-family = Maple Mono NF
+
 # font-thicken = true
 
 # Transparency

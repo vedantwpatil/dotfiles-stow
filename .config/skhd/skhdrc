@@ -73,8 +73,11 @@ shift + alt - p : yabai -m window --display previous; yabai -m display --focus p
 # Kitty Terminal
 # alt - i : open -a /Applications/kitty.app/Contents/MacOS/kitty
 
-# Ghostty Terminal 
-alt - i : open -a /Applications/Ghostty.app/Contents/MacOS/ghostty
+# Ghostty Terminal
+# alt - i : open -a /Applications/Ghostty.app/Contents/MacOS/ghostty
+
+# Rex Terminal
+alt - i : open -b com.superlogical.rex
 
 # Spotify 
 alt - s : open -a /Applications/Spotify.app/Contents/MacOS/Spotify

@@ -21,7 +21,7 @@ Sioyek loads its built-in defaults first, then applies these user files on top. 
    ln -s ~/dotfiles/.config/sioyek ~/.config/sioyek
    ```
 
-3. Start Sioyek. It opens in dark mode because of `startup_commands toggle_dark_mode`.
+3. Start Sioyek. It opens in custom color mode because of `startup_commands toggle_custom_color`. `<M-d>` switches to regular dark mode.
 
 Check which files Sioyek loaded by running `:prefs_user_all` and `:keys_user_all` from the command prompt (`:`).
 
@@ -62,7 +62,7 @@ Edit `prefs_user.config`. Colors are RGB floats from 0 to 1 (`0.12 0.12 0.16`). 
 
 | Setting | Value | Effect |
 | --- | --- | --- |
-| `startup_commands` | `toggle_dark_mode` | Commands run at launch |
+| `startup_commands` | `toggle_custom_color` | Commands run at launch |
 | `check_for_updates_on_startup` | `0` | No update check |
 | `use_legacy_keybinds` | `0` | Use current keybinding scheme |
 | `ruler_mode` | `1` | Visual mark shown as ruler line |
@@ -101,6 +101,7 @@ Palette is Kanagawa Paper Ink. Each color line has a comment naming its source c
 | --- | --- |
 | `background_color`, `dark_mode_background_color` | Page background |
 | `dark_mode_contrast` | Contrast in dark mode (`0.85`) |
+| `custom_background_color`, `custom_text_color` | Page background / text in custom color mode (startup default). Dark mode inverts the PDF to neutral grey instead, so these are what put the palette on the page |
 | `text_highlight_color` | Selected text |
 | `visual_mark_color` | Ruler / visual mark |
 | `search_highlight_color` | Search matches |

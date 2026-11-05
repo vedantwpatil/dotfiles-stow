@@ -1,4 +1,4 @@
-"use strict";var l=Object.defineProperty;var R=Object.getOwnPropertyDescriptor;var C=Object.getOwnPropertyNames;var L=Object.prototype.hasOwnProperty;var _=(e,t)=>{for(var n in t)l(e,n,{get:t[n],enumerable:!0})},D=(e,t,n,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let i of C(t))!L.call(e,i)&&i!==n&&l(e,i,{get:()=>t[i],enumerable:!(r=R(t,i))||r.enumerable});return e};var k=e=>D(l({},"__esModule",{value:!0}),e);var te={};_(te,{default:()=>v});module.exports=k(te);var c=require("@raycast/api");var m=require("@raycast/api"),f=require("child_process"),a=require("fs"),d=require("os"),s=require("path");function U(e){try{return(0,a.statSync)(e).isFile()}catch{return!1}}var w=process.platform==="win32";var O=[(0,s.join)("imput","Helium"),"Helium"],F=["chrome.exe","helium.exe"],G=["HKCU\\Software\\Clients\\StartMenuInternet","HKLM\\Software\\Clients\\StartMenuInternet"];function h(){let{heliumPath:e}=(0,m.getPreferenceValues)(),t=e?.trim();return t||void 0}function b(e=process.env,t=(0,d.homedir)()){return g([e.LOCALAPPDATA,(0,s.join)(t,"AppData","Local"),e.PROGRAMFILES,e["PROGRAMFILES(X86)"]])}function B(e=process.env,t=(0,d.homedir)()){return g([(0,s.join)(t,"AppData","Local"),e.LOCALAPPDATA,e.PROGRAMFILES,e["PROGRAMFILES(X86)"]])}function g(e){let t=e.filter(n=>!!n).flatMap(n=>O.map(r=>(0,s.join)(n,r)));return[...new Set(t)]}function y(e=M){for(let t of G)for(let n of j(e(t)))if((0,a.existsSync)(n))return n}function M(e){try{return(0,f.execFileSync)("reg",["query",e,"/s"],{encoding:"utf8",stdio:["ignore","pipe","ignore"],timeout:3e3})}catch{return""}}function j(e){let t=[],n=!1;for(let r of e.split(/\r?\n/)){if(/^HKEY_/.test(r)){n=/StartMenuInternet\\Helium/i.test(r)&&/\\shell\\open\\command$/i.test(r);continue}if(!n)continue;let i=r.split(/REG_SZ\s+/)[1]?.trim();if(!i)continue;let o=i.match(/^"([^"]+)"/);t.push(o?o[1]:i.split(/\s+/)[0])}return t}function T(e={}){let t="override"in e?e.override:h();if(t&&U(t))return t;for(let r of b(e.env,e.home))for(let i of F){let o=(0,s.join)(r,"Application",i);if((0,a.existsSync)(o))return o}return(e.registryLookup??(()=>y()))()}var u;function x(){return u||(u={value:T()}),u.value}function p(){let e=x();if(!e)throw console.error("[Helium] Executable not found. Probed:",{preference:h(),localAppData:process.env.LOCALAPPDATA,roots:b(),registry:y()}),new Error("Helium was not found. Checked the standard install locations and the Windows registry. If Helium is installed elsewhere (for example a portable build), set its full path to chrome.exe in this extension's preferences.");return e}function P(e={}){let t=e.env??process.env,n="override"in e||e.env?T(e):x(),r=[];n&&r.push((0,s.join)((0,s.dirname)((0,s.dirname)(n)),"User Data"));for(let o of B(t,e.home))r.push((0,s.join)(o,"User Data"));let i=r.find(o=>(0,a.existsSync)(o));return i||r[0]}var S=require("@raycast/utils");async function I(){await(0,S.runAppleScript)(`
+"use strict";var w=Object.defineProperty;var q=Object.getOwnPropertyDescriptor;var K=Object.getOwnPropertyNames;var X=Object.prototype.hasOwnProperty;var z=(e,t)=>{for(var r in t)w(e,r,{get:t[r],enumerable:!0})},V=(e,t,r,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of K(t))!X.call(e,n)&&n!==r&&w(e,n,{get:()=>t[n],enumerable:!(i=q(t,n))||i.enumerable});return e};var Y=e=>V(w({},"__esModule",{value:!0}),e);var le={};z(le,{default:()=>G});module.exports=Y(le);var f=require("@raycast/api");var g=require("@raycast/api"),T=require("child_process"),l=require("fs"),b=require("os"),c=require("path");function Z(e){try{return(0,l.statSync)(e).isFile()}catch{return!1}}var P=process.platform==="win32";var Q=[(0,c.join)("imput","Helium"),"Helium"],ee=["chrome.exe","helium.exe"],te=["HKCU\\Software\\Clients\\StartMenuInternet","HKLM\\Software\\Clients\\StartMenuInternet"];function H(){let{heliumPath:e}=(0,g.getPreferenceValues)(),t=e?.trim();return t||void 0}function x(){return(0,g.getPreferenceValues)().userDataPath?.trim()||void 0}function S(e=process.env,t=(0,b.homedir)()){return E([e.LOCALAPPDATA,(0,c.join)(t,"AppData","Local"),e.PROGRAMFILES,e["PROGRAMFILES(X86)"]])}function re(e=process.env,t=(0,b.homedir)()){return E([(0,c.join)(t,"AppData","Local"),e.LOCALAPPDATA,e.PROGRAMFILES,e["PROGRAMFILES(X86)"]])}function E(e){let t=e.filter(r=>!!r).flatMap(r=>Q.map(i=>(0,c.join)(r,i)));return[...new Set(t)]}function A(e=ne){for(let t of te)for(let r of ie(e(t)))if((0,l.existsSync)(r))return r}function ne(e){try{return(0,T.execFileSync)("reg",["query",e,"/s"],{encoding:"utf8",stdio:["ignore","pipe","ignore"],timeout:3e3})}catch{return""}}function ie(e){let t=[],r=!1;for(let i of e.split(/\r?\n/)){if(/^HKEY_/.test(i)){r=/StartMenuInternet\\Helium/i.test(i)&&/\\shell\\open\\command$/i.test(i);continue}if(!r)continue;let n=i.split(/REG_SZ\s+/)[1]?.trim();if(!n)continue;let o=n.match(/^"([^"]+)"/);t.push(o?o[1]:n.split(/\s+/)[0])}return t}function I(e={}){let t="override"in e?e.override:H();if(t&&Z(t))return t;for(let i of S(e.env,e.home))for(let n of ee){let o=(0,c.join)(i,"Application",n);if((0,l.existsSync)(o))return o}return(e.registryLookup??(()=>A()))()}var h;function v(){return h||(h={value:I()}),h.value}function y(){let e=v();if(!e)throw console.error("[Helium] Executable not found. Probed:",{preference:H(),localAppData:process.env.LOCALAPPDATA,roots:S(),registry:A()}),new Error("Helium was not found. Checked the standard install locations and the Windows registry. If Helium is installed elsewhere (for example a portable build), set its full path to chrome.exe in this extension's preferences.");return e}function R(e={}){let t="userDataPath"in e?e.userDataPath?.trim():x();if(t){try{if((0,l.statSync)(t).isDirectory())return t}catch{}throw new Error("The User Data Directory preference must point to an existing Helium User Data folder.")}let r=e.env??process.env,i="override"in e||e.env?I(e):v(),n=[];i&&n.push((0,c.join)((0,c.dirname)((0,c.dirname)(i)),"User Data"));for(let s of re(r,e.home))n.push((0,c.join)(s,"User Data"));let o=n.find(s=>(0,l.existsSync)(s));return o||n[0]}var _=require("@raycast/utils");async function N(){await(0,_.runAppleScript)(`
     tell application "Helium"
       if not running then
         activate
@@ -14,71 +14,4 @@
       activate
     end tell
     return true
-  `)}var W=require("@raycast/utils"),$=require("child_process"),A=require("fs");function K(e){let t=p();return new Promise((n,r)=>{let i=(0,$.spawn)(t,[...V(),...e],{detached:!0,stdio:"ignore",windowsHide:!1});i.once("error",o=>r(new Error(`Could not start Helium at ${t}: ${o.message}`))),i.once("spawn",()=>{i.unref(),n()})})}function V(){let e=P();return e&&(0,A.existsSync)(e)?[`--user-data-dir=${e}`]:[]}var z="chrome://new-tab-page/",X=`
-  Add-Type -TypeDefinition @"
-  using System;
-  using System.Collections.Generic;
-  using System.Runtime.InteropServices;
-  using System.Text;
-  public class HeliumWindows {
-    public delegate bool EnumProc(IntPtr hWnd, IntPtr lParam);
-    [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr lParam);
-    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
-    [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr hWnd, StringBuilder s, int max);
-    [DllImport("user32.dll")] public static extern int GetWindowTextLength(IntPtr hWnd);
-    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
-    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
-    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
-    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int cmd);
-    [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint from, uint to, bool attach);
-    [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
-
-    public static List<IntPtr> All(uint[] pids) {
-      List<IntPtr> found = new List<IntPtr>();
-      EnumWindows((hWnd, lParam) => {
-        if (!IsWindowVisible(hWnd)) return true;
-        StringBuilder cls = new StringBuilder(64);
-        GetClassName(hWnd, cls, 64);
-        if (cls.ToString() != "Chrome_WidgetWin_1") return true;
-        if (GetWindowTextLength(hWnd) == 0) return true;
-        uint pid;
-        GetWindowThreadProcessId(hWnd, out pid);
-        foreach (uint candidate in pids) {
-          if (candidate == pid) { found.Add(hWnd); break; }
-        }
-        return true;
-      }, IntPtr.Zero);
-      return found;
-    }
-
-    public static void Focus(IntPtr hWnd) {
-      ShowWindow(hWnd, 9); // SW_RESTORE
-      uint foregroundPid;
-      uint foregroundThread = GetWindowThreadProcessId(GetForegroundWindow(), out foregroundPid);
-      uint self = GetCurrentThreadId();
-      AttachThreadInput(self, foregroundThread, true);
-      SetForegroundWindow(hWnd);
-      AttachThreadInput(self, foregroundThread, false);
-    }
-  }
-"@
-`;function J(e){return`
-    $executable = '${Y(e)}'
-    $processIds = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $executable } | ForEach-Object { [uint32]$_.Id })
-    if ($processIds.Count -eq 0) { 'not-running'; exit }
-  `}function Y(e){return e.replace(/'/g,"''")}async function Z(e,t){try{let n=(await(0,W.runPowerShellScript)(t,{timeout:8e3})).trim(),r=n.split(/\r?\n/).pop()?.trim()??"";return r!=="ok"&&console.error(`[Helium] ${e} did not complete:`,r||"(no output)","| raw:",n),r}catch(n){return console.error(`[Helium] ${e} failed:`,n),""}}async function H(){if(!await Q())return K([z])}async function Q(){let e=p(),t=`
-    Add-Type -AssemblyName System.Windows.Forms
-    ${X}
-    ${J(e)}
-
-    $windows = [HeliumWindows]::All([uint32[]]$processIds)
-    if ($windows.Count -eq 0) { 'no-window'; exit }
-
-    $window = $windows[0]
-    [HeliumWindows]::Focus($window)
-    Start-Sleep -Milliseconds 150
-    if ([HeliumWindows]::GetForegroundWindow() -ne $window) { 'not-focused'; exit }
-
-    [System.Windows.Forms.SendKeys]::SendWait('^t')
-    'ok'
-  `;return await Z("New tab keystroke",t)==="ok"}async function E(){return w?H():I()}function N(e,t){let n=t instanceof Error?t.message.trim():String(t).trim();return n?`${e}: ${n}`:e}async function v(){try{await E(),await(0,c.closeMainWindow)()}catch(e){await(0,c.showHUD)(N("Failed opening a new Helium tab",e)),console.error("Error opening new tab:",e)}}
+  `)}var F=require("child_process"),M=require("fs");var U=require("@raycast/api"),D=require("path"),W=require("fs/promises"),O=require("child_process");async function L(e,...t){if(process.platform!=="win32")return Promise.reject(new Error("Rust functions are not supported on macOS"));let r=(0,D.join)(U.environment.assetsPath,"compiled_raycast_rust","helium-windows.exe");return await(0,W.chmod)(r,"755"),new Promise((i,n)=>{let o=(0,O.spawn)(r,[e],{stdio:["pipe","pipe","pipe"]}),s=[],p=[];o.stdout?.on("data",a=>{s.push(a.toString())}),o.stderr?.on("data",a=>{p.push(a.toString())}),o.on("exit",a=>{if(a===0)try{let u=s.join("").trim();u.length!=0?i(JSON.parse(u)):i(null)}catch(u){let m=new d("Failed to deserialize result from JSON: "+u.message);m.stdout=s.join("").trim(),m.stderr=p.join("").trim(),n(m)}else{let u=new d(p.join("").trim()||s.join("").trim()||"Could not get any data");u.stdout=s.join("").trim(),u.stderr=p.join("").trim(),n(u)}}),o.on("error",a=>{n(a)});try{let a=JSON.stringify(t);o.stdin.write(a),o.stdin.end()}catch(a){n(new d("Failed to serialize input to JSON: "+a.message))}})}var C={switch_tab:async(e,t)=>await L("switch_tab",e,t),new_tab:async e=>await L("new_tab",e)},se=C.switch_tab,k=C.new_tab;var d=class extends Error{constructor(t){super(t),this.name="RustError"}};var ae="chrome://new-tab-page/";function ce(e){let t=y(),r=R(),i=r&&(0,M.existsSync)(r)?[`--user-data-dir=${r}`]:[];return new Promise((n,o)=>{let s=(0,F.spawn)(t,[...i,...e],{detached:!0,stdio:"ignore",windowsHide:!1});s.once("error",p=>o(new Error(`Could not start Helium at ${t}: ${p.message}`))),s.once("spawn",()=>{s.unref(),n()})})}async function B(){!x()&&await k(y())||await ce([ae])}async function $(){return P?B():N()}var j=require("@chrismessina/raycast-kit/errors");function J(e,t){let r=(0,j.getErrorMessage)(t).trim();return r?`${e}: ${r}`:e}async function G(){try{await $(),await(0,f.closeMainWindow)()}catch(e){await(0,f.showHUD)(J("Failed opening a new Helium tab",e)),console.error("Error opening new tab:",e)}}

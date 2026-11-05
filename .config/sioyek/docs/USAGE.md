@@ -76,7 +76,8 @@ Typical reading flow:
 | `=`, `<f9>` | `fit_to_page_width`                            | Fit page width to screen                     |
 | `<f10>`     | `fit_to_page_width_smart`                      | Fit width ignoring margins                   |
 | `r` / `R`   | `rotate_clockwise` / `rotate_counterclockwise` | Rotate                                       |
-| `<f8>`      | `toggle_dark_mode`                             | Inverted colors (enabled at startup)         |
+| `<f8>`      | `toggle_custom_color`                          | Palette-colored pages (enabled at startup)   |
+| `<M-d>`     | `toggle_dark_mode`                             | Inverted colors, hue-corrected (for colored figures) |
 | `<f11>`     | `toggle_fullscreen`                            | Fullscreen                                   |
 | `<f5>`      | `toggle_presentation_mode`                     | Presentation mode (one page per screen)      |
 | `<f7>`      | `toggle_visual_scroll`                         | Wheel moves visual mark instead of scrolling |

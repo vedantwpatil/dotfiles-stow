@@ -1,4 +1,4 @@
-"use strict";var W=Object.defineProperty;var Le=Object.getOwnPropertyDescriptor;var Be=Object.getOwnPropertyNames;var Ue=Object.prototype.hasOwnProperty;var De=(e,t)=>{for(var r in t)W(e,r,{get:t[r],enumerable:!0})},_e=(e,t,r,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of Be(t))!Ue.call(e,o)&&o!==r&&W(e,o,{get:()=>t[o],enumerable:!(n=Le(t,o))||n.enumerable});return e};var Me=e=>_e(W({},"__esModule",{value:!0}),e);var ot={};De(ot,{default:()=>Oe});module.exports=Me(ot);var f=require("@raycast/api"),Ne=require("@raycast/utils"),x=require("react");var be=require("@raycast/utils"),v=require("react");var b=require("@raycast/api");var L=require("@raycast/api"),B=require("child_process"),P=require("fs"),E=require("os"),w=require("path");function Ge(e){try{return(0,P.statSync)(e).isFile()}catch{return!1}}var p=process.platform==="win32",Ke="net.imput.helium",qe=[(0,w.join)("imput","Helium"),"Helium"],je=["chrome.exe","helium.exe"],Qe=["HKCU\\Software\\Clients\\StartMenuInternet","HKLM\\Software\\Clients\\StartMenuInternet"];function R(){let{heliumPath:e}=(0,L.getPreferenceValues)(),t=e?.trim();return t||void 0}function U(e=process.env,t=(0,E.homedir)()){return D([e.LOCALAPPDATA,(0,w.join)(t,"AppData","Local"),e.PROGRAMFILES,e["PROGRAMFILES(X86)"]])}function Ve(e=process.env,t=(0,E.homedir)()){return D([(0,w.join)(t,"AppData","Local"),e.LOCALAPPDATA,e.PROGRAMFILES,e["PROGRAMFILES(X86)"]])}function D(e){let t=e.filter(r=>!!r).flatMap(r=>qe.map(n=>(0,w.join)(r,n)));return[...new Set(t)]}function _(e=Xe){for(let t of Qe)for(let r of ze(e(t)))if((0,P.existsSync)(r))return r}function Xe(e){try{return(0,B.execFileSync)("reg",["query",e,"/s"],{encoding:"utf8",stdio:["ignore","pipe","ignore"],timeout:3e3})}catch{return""}}function ze(e){let t=[],r=!1;for(let n of e.split(/\r?\n/)){if(/^HKEY_/.test(n)){r=/StartMenuInternet\\Helium/i.test(n)&&/\\shell\\open\\command$/i.test(n);continue}if(!r)continue;let o=n.split(/REG_SZ\s+/)[1]?.trim();if(!o)continue;let s=o.match(/^"([^"]+)"/);t.push(s?s[1]:o.split(/\s+/)[0])}return t}function M(e={}){let t="override"in e?e.override:R();if(t&&Ge(t))return t;for(let n of U(e.env,e.home))for(let o of je){let s=(0,w.join)(n,"Application",o);if((0,P.existsSync)(s))return s}return(e.registryLookup??(()=>_()))()}var $;function H(){return $||($={value:M()}),$.value}function C(){let e=H();if(!e)throw console.error("[Helium] Executable not found. Probed:",{preference:R(),localAppData:process.env.LOCALAPPDATA,roots:U(),registry:_()}),new Error("Helium was not found. Checked the standard install locations and the Windows registry. If Helium is installed elsewhere (for example a portable build), set its full path to chrome.exe in this extension's preferences.");return e}function G(){return p?H():R()??Ke}function K(e={}){let t=e.env??process.env,r="override"in e||e.env?M(e):H(),n=[];r&&n.push((0,w.join)((0,w.dirname)((0,w.dirname)(r)),"User Data"));for(let s of Ve(t,e.home))n.push((0,w.join)(s,"User Data"));let o=n.find(s=>(0,P.existsSync)(s));return o||n[0]}var A=require("@raycast/utils");function q(e){return!e||e.trim()===""||e.trim()==="not_running"?[]:e.split("").map(t=>t.split("")).filter(t=>t.length>=2&&t[0]).map(([t,r,n=""])=>({heliumId:t,url:r,title:n}))}function j(e){return e.replace(/\\/g,"\\\\").replace(/"/g,'\\"')}async function Q(){let t=await(0,A.runAppleScript)(`
+"use strict";var B=Object.defineProperty;var qe=Object.getOwnPropertyDescriptor;var Je=Object.getOwnPropertyNames;var Xe=Object.prototype.hasOwnProperty;var ze=(e,t)=>{for(var i in t)B(e,i,{get:t[i],enumerable:!0})},Ve=(e,t,i,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of Je(t))!Xe.call(e,o)&&o!==i&&B(e,o,{get:()=>t[o],enumerable:!(r=qe(t,o))||r.enumerable});return e};var Ye=e=>Ve(B({},"__esModule",{value:!0}),e);var ft={};ze(ft,{default:()=>Qe});module.exports=Ye(ft);var m=require("@raycast/api"),Ge=require("@raycast/utils"),C=require("react");var ve=require("@raycast/utils"),U=require("react");var Se=require("@chrismessina/raycast-kit"),P=require("@raycast/api");var L=require("@raycast/api"),K=require("child_process"),x=require("fs"),N=require("os"),h=require("path");function Ze(e){try{return(0,x.statSync)(e).isFile()}catch{return!1}}var w=process.platform==="win32",et="net.imput.helium",tt=[(0,h.join)("imput","Helium"),"Helium"],rt=["chrome.exe","helium.exe"],it=["HKCU\\Software\\Clients\\StartMenuInternet","HKLM\\Software\\Clients\\StartMenuInternet"];function _(){let{heliumPath:e}=(0,L.getPreferenceValues)(),t=e?.trim();return t||void 0}function D(){return(0,L.getPreferenceValues)().userDataPath?.trim()||void 0}function G(e=process.env,t=(0,N.homedir)()){return Q([e.LOCALAPPDATA,(0,h.join)(t,"AppData","Local"),e.PROGRAMFILES,e["PROGRAMFILES(X86)"]])}function ot(e=process.env,t=(0,N.homedir)()){return Q([(0,h.join)(t,"AppData","Local"),e.LOCALAPPDATA,e.PROGRAMFILES,e["PROGRAMFILES(X86)"]])}function Q(e){let t=e.filter(i=>!!i).flatMap(i=>tt.map(r=>(0,h.join)(i,r)));return[...new Set(t)]}function j(e=nt){for(let t of it)for(let i of st(e(t)))if((0,x.existsSync)(i))return i}function nt(e){try{return(0,K.execFileSync)("reg",["query",e,"/s"],{encoding:"utf8",stdio:["ignore","pipe","ignore"],timeout:3e3})}catch{return""}}function st(e){let t=[],i=!1;for(let r of e.split(/\r?\n/)){if(/^HKEY_/.test(r)){i=/StartMenuInternet\\Helium/i.test(r)&&/\\shell\\open\\command$/i.test(r);continue}if(!i)continue;let o=r.split(/REG_SZ\s+/)[1]?.trim();if(!o)continue;let s=o.match(/^"([^"]+)"/);t.push(s?s[1]:o.split(/\s+/)[0])}return t}function q(e={}){let t="override"in e?e.override:_();if(t&&Ze(t))return t;for(let r of G(e.env,e.home))for(let o of rt){let s=(0,h.join)(r,"Application",o);if((0,x.existsSync)(s))return s}return(e.registryLookup??(()=>j()))()}var O;function F(){return O||(O={value:q()}),O.value}function H(){let e=F();if(!e)throw console.error("[Helium] Executable not found. Probed:",{preference:_(),localAppData:process.env.LOCALAPPDATA,roots:G(),registry:j()}),new Error("Helium was not found. Checked the standard install locations and the Windows registry. If Helium is installed elsewhere (for example a portable build), set its full path to chrome.exe in this extension's preferences.");return e}function J(){return w?F():_()??et}function X(e={}){let t="userDataPath"in e?e.userDataPath?.trim():D();if(t){try{if((0,x.statSync)(t).isDirectory())return t}catch{}throw new Error("The User Data Directory preference must point to an existing Helium User Data folder.")}let i=e.env??process.env,r="override"in e||e.env?q(e):F(),o=[];r&&o.push((0,h.join)((0,h.dirname)((0,h.dirname)(r)),"User Data"));for(let a of ot(i,e.home))o.push((0,h.join)(a,"User Data"));let s=o.find(a=>(0,x.existsSync)(a));return s||o[0]}var A=require("@raycast/utils");function z(e){return!e||e.trim()===""||e.trim()==="not_running"?[]:e.split("").map(t=>t.split("")).filter(t=>t.length>=2&&t[0]).map(([t,i,r=""])=>({heliumId:t,url:i,title:r}))}function V(e){return e.replace(/\\/g,"\\\\").replace(/"/g,'\\"')}async function Y(){let t=await(0,A.runAppleScript)(`
     set fieldSep to character id 31
     set recordSep to character id 30
     tell application "Helium"
@@ -19,14 +19,14 @@
       set AppleScript's text item delimiters to ""
       return s
     end tell
-  `,{timeout:5e3});return q(t)}async function V(e){let r=`
+  `,{timeout:5e3});return z(t)}async function Z(e){let i=`
     tell application "Helium"
       if not running then return "not_running"
       set foundTab to false
       repeat with w in windows
         repeat with t in tabs of w
           try
-            if (id of t as text) is "${j(e)}" then
+            if (id of t as text) is "${V(e)}" then
               select t
               set foundTab to true
               exit repeat
@@ -41,14 +41,14 @@
         return "not_found"
       end if
     end tell
-  `;try{return(await(0,A.runAppleScript)(r,{timeout:5e3})).trim()==="success"}catch(n){return console.error("switchToHeliumTabById error:",n),!1}}async function X(e){let r=`
+  `;try{return(await(0,A.runAppleScript)(i,{timeout:5e3})).trim()==="success"}catch(r){return console.error("switchToHeliumTabById error:",r),!1}}async function ee(e){let i=`
     tell application "Helium"
       if not running then return "not_running"
       set foundTab to false
       repeat with w in windows
         repeat with t in tabs of w
           try
-            if (id of t as text) is "${j(e)}" then
+            if (id of t as text) is "${V(e)}" then
               close t
               set foundTab to true
               exit repeat
@@ -63,7 +63,7 @@
         return "not_found"
       end if
     end tell
-  `;try{return(await(0,A.runAppleScript)(r,{timeout:5e3})).trim()==="success"}catch(n){return console.error("closeHeliumTabById error:",n),!1}}async function z(){await(0,A.runAppleScript)(`
+  `;try{return(await(0,A.runAppleScript)(i,{timeout:5e3})).trim()==="success"}catch(r){return console.error("closeHeliumTabById error:",r),!1}}async function te(){await(0,A.runAppleScript)(`
     tell application "Helium"
       if not running then
         activate
@@ -79,7 +79,7 @@
       activate
     end tell
     return true
-  `)}async function J(e){let t=e.replace(/\\/g,"\\\\").replace(/"/g,'\\"'),r=`
+  `)}async function re(e){let t=e.replace(/\\/g,"\\\\").replace(/"/g,'\\"'),i=`
     tell application "Helium"
       if not running then
         activate
@@ -113,128 +113,4 @@
       end if
     end tell
     return true
-  `;await(0,A.runAppleScript)(r)}var Y=require("@raycast/utils"),Z=require("child_process"),ee=require("fs");function te(e){let t=C();return new Promise((r,n)=>{let o=(0,Z.spawn)(t,[...Ye(),...e],{detached:!0,stdio:"ignore",windowsHide:!1});o.once("error",s=>n(new Error(`Could not start Helium at ${t}: ${s.message}`))),o.once("spawn",()=>{o.unref(),r()})})}function Ye(){let e=K();return e&&(0,ee.existsSync)(e)?[`--user-data-dir=${e}`]:[]}var Ze="chrome://new-tab-page/",re=`
-  Add-Type -TypeDefinition @"
-  using System;
-  using System.Collections.Generic;
-  using System.Runtime.InteropServices;
-  using System.Text;
-  public class HeliumWindows {
-    public delegate bool EnumProc(IntPtr hWnd, IntPtr lParam);
-    [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc cb, IntPtr lParam);
-    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
-    [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetClassName(IntPtr hWnd, StringBuilder s, int max);
-    [DllImport("user32.dll")] public static extern int GetWindowTextLength(IntPtr hWnd);
-    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
-    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
-    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
-    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int cmd);
-    [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint from, uint to, bool attach);
-    [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
-
-    public static List<IntPtr> All(uint[] pids) {
-      List<IntPtr> found = new List<IntPtr>();
-      EnumWindows((hWnd, lParam) => {
-        if (!IsWindowVisible(hWnd)) return true;
-        StringBuilder cls = new StringBuilder(64);
-        GetClassName(hWnd, cls, 64);
-        if (cls.ToString() != "Chrome_WidgetWin_1") return true;
-        if (GetWindowTextLength(hWnd) == 0) return true;
-        uint pid;
-        GetWindowThreadProcessId(hWnd, out pid);
-        foreach (uint candidate in pids) {
-          if (candidate == pid) { found.Add(hWnd); break; }
-        }
-        return true;
-      }, IntPtr.Zero);
-      return found;
-    }
-
-    public static void Focus(IntPtr hWnd) {
-      ShowWindow(hWnd, 9); // SW_RESTORE
-      uint foregroundPid;
-      uint foregroundThread = GetWindowThreadProcessId(GetForegroundWindow(), out foregroundPid);
-      uint self = GetCurrentThreadId();
-      AttachThreadInput(self, foregroundThread, true);
-      SetForegroundWindow(hWnd);
-      AttachThreadInput(self, foregroundThread, false);
-    }
-  }
-"@
-`;function ne(e){return`
-    $executable = '${ie(e)}'
-    $processIds = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $executable } | ForEach-Object { [uint32]$_.Id })
-    if ($processIds.Count -eq 0) { 'not-running'; exit }
-  `}function ie(e){return e.replace(/'/g,"''")}async function oe(e,t){try{let r=(await(0,Y.runPowerShellScript)(t,{timeout:8e3})).trim(),n=r.split(/\r?\n/).pop()?.trim()??"";return n!=="ok"&&console.error(`[Helium] ${e} did not complete:`,n||"(no output)","| raw:",r),n}catch(r){return console.error(`[Helium] ${e} failed:`,r),""}}async function se(e){return te([e])}async function ae(e){if(!e.trim())return!1;let t=C(),r=`
-    Add-Type -AssemblyName UIAutomationClient
-    Add-Type -AssemblyName UIAutomationTypes
-    ${re}
-    ${ne(t)}
-
-    $target = '${ie(e)}'
-    $condition = New-Object System.Windows.Automation.PropertyCondition(
-      [System.Windows.Automation.AutomationElement]::ControlTypeProperty,
-      [System.Windows.Automation.ControlType]::TabItem)
-
-    # Collect every tab first so matching can relax progressively. The tab
-    # strip's accessible name is usually the document title, but it can carry
-    # state prefixes ("Audio playing - ...") or differ in whitespace from what
-    # the Browser Extension reported, so an exact-only match is too brittle.
-    $candidates = @()
-    foreach ($window in [HeliumWindows]::All([uint32[]]$processIds)) {
-      $root = [System.Windows.Automation.AutomationElement]::FromHandle($window)
-      foreach ($tab in $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, $condition)) {
-        $candidates += [pscustomobject]@{ Window = $window; Tab = $tab; Name = $tab.Current.Name }
-      }
-    }
-
-    if ($candidates.Count -eq 0) { 'no-window'; exit }
-
-    $normalized = $target.Trim()
-    $match = $candidates | Where-Object { $_.Name -eq $target } | Select-Object -First 1
-    if (-not $match) {
-      $match = $candidates | Where-Object { $_.Name.Trim() -eq $normalized } | Select-Object -First 1
-    }
-    if (-not $match -and $normalized.Length -ge 8) {
-      # Escape before using -like: page titles routinely contain [ ] * ?, which
-      # would otherwise be read as wildcard syntax and match the wrong tab (or
-      # nothing at all, e.g. an unclosed '[').
-      $escaped = [System.Management.Automation.WildcardPattern]::Escape($normalized)
-      $match = $candidates | Where-Object { $_.Name -like "*$escaped*" } | Select-Object -First 1
-    }
-
-    if (-not $match) {
-      "wanted: '$target'"
-      foreach ($candidate in $candidates) { "found:  '$($candidate.Name)'" }
-      'no-match'
-      exit
-    }
-
-    # .NET exceptions are statement-terminating but not script-terminating, so
-    # without this the script would fall through to 'ok' after a failed Select()
-    # and the caller would skip its fallback.
-    try {
-      [HeliumWindows]::Focus($match.Window)
-      $pattern = $match.Tab.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern)
-      $pattern.Select()
-      'ok'
-    } catch {
-      "select-failed: $($_.Exception.Message)"
-      'select-failed'
-    }
-  `;return await oe("Tab switch",r)==="ok"}async function ce(){if(!await et())return te([Ze])}async function et(){let e=C(),t=`
-    Add-Type -AssemblyName System.Windows.Forms
-    ${re}
-    ${ne(e)}
-
-    $windows = [HeliumWindows]::All([uint32[]]$processIds)
-    if ($windows.Count -eq 0) { 'no-window'; exit }
-
-    $window = $windows[0]
-    [HeliumWindows]::Focus($window)
-    Start-Sleep -Milliseconds 150
-    if ([HeliumWindows]::GetForegroundWindow() -ne $window) { 'not-focused'; exit }
-
-    [System.Windows.Forms.SendKeys]::SendWait('^t')
-    'ok'
-  `;return await oe("New tab keystroke",t)==="ok"}var S=!p,rt="Closing Helium tabs is only available on macOS";async function N(e){return p?se(e):J(e)}async function le(){return p?ce():z()}async function ue(){return p?[]:Q()}async function de(e){return p?ae(e.title):V(e.id)}async function O(e){if(p)throw new Error(rt);return X(e)}function pe(e){return e.map(t=>({id:String(t.id),url:t.url,title:t.title||"",favicon:t.favicon}))}function fe(e,t){let r=new Map;for(let n of t)n.favicon&&!r.has(n.url)&&r.set(n.url,n.favicon);return e.map(n=>({id:n.heliumId,url:n.url,title:n.title||"",favicon:r.get(n.url)}))}function me(){return b.environment.canAccess(b.BrowserExtension)}async function k(){if(p)return me()?pe(await b.BrowserExtension.getTabs()):[];let[e,t]=await Promise.all([ue(),me()?nt(b.BrowserExtension.getTabs(),250,[]).catch(()=>[]):Promise.resolve([])]);return fe(e,t)}async function we(){try{return await k()}catch(e){return await(0,b.showToast)({style:b.Toast.Style.Failure,title:"Failed to Get Tabs",message:e instanceof Error?e.message:"Unknown error occurred"}),[]}}async function nt(e,t,r){let n;try{return await Promise.race([e,new Promise(o=>{n=setTimeout(()=>o(r),t)})])}finally{n&&clearTimeout(n)}}function he(){let[e,t]=(0,v.useState)(),r=(0,be.useCachedPromise)(k,[],{initialData:[],keepPreviousData:!0,failureToastOptions:{title:"Failed to Get Tabs"},onData:t}),n=(0,v.useCallback)(async()=>{let o=await k();return t(o),await r.mutate(Promise.resolve(o),{optimisticUpdate:()=>o,rollbackOnError:!1,shouldRevalidateAfter:!1}),o},[r.mutate]);return{data:r.data??[],freshTabs:e,isLoading:r.isLoading,mutate:r.mutate,revalidate:n}}var i=require("@raycast/api");var Te=new Set;function ge(e,t){return t.size===0?e:e.filter(r=>!t.has(r.id))}function ye(e,t){let r=new Set(t.map(o=>o.id)),n=[];for(let o of e)r.has(o)||(e.delete(o),n.push(o));return n}function Pe(e,t){let r=new Set(t.map(n=>n.id));return[...e].filter(n=>r.has(n))}function h(e,t,r){return{macOS:{modifiers:e,key:r},Windows:{modifiers:t,key:r}}}var g={newTab:h(["cmd"],["ctrl"],"n"),closeTab:h(["cmd","shift"],["ctrl","shift"],"w"),deduplicateTabs:h(["cmd","shift","ctrl"],["ctrl","shift","alt"],"w"),openInNewTab:h(["cmd","shift"],["ctrl","shift"],"o"),openInDefaultBrowser:h(["cmd","opt"],["ctrl","alt"],"o"),copyUrl:h(["cmd"],["ctrl"],"c"),copyTitle:h(["cmd","shift"],["ctrl","shift"],"c"),copyQuery:h(["cmd","shift"],["ctrl","shift"],"c"),copyAsMarkdown:h(["cmd","opt"],["ctrl","alt"],"c"),createQuicklink:h(["cmd","shift"],["ctrl","shift"],"q")};var m=require("react/jsx-runtime");function F({title:e,url:t,icon:r,shortcut:n}){return p?(0,m.jsx)(i.Action,{title:e,icon:r??i.Icon.Globe,shortcut:n,onAction:async()=>{try{await N(t),await(0,i.closeMainWindow)()}catch(o){await(0,i.showToast)({style:i.Toast.Style.Failure,title:"Failed to open in Helium",message:o instanceof Error?o.message:String(o)})}}}):(0,m.jsx)(i.Action.Open,{title:e,target:t,application:G(),icon:r,shortcut:n})}function Ae({tab:e}){return(0,m.jsx)(i.Action,{title:"Switch to Tab",icon:i.Icon.ArrowRight,onAction:async()=>{try{if(await de(e)){await(0,i.closeMainWindow)();return}if(p){await N(e.url),await(0,i.closeMainWindow)();return}await(0,i.showToast)({style:i.Toast.Style.Failure,title:"Tab not found",message:"The tab may have been closed"})}catch(t){await(0,i.showToast)({style:i.Toast.Style.Failure,title:"Failed to switch to tab",message:t instanceof Error?t.message:String(t)})}}})}function Se(){return(0,m.jsx)(i.Action,{title:"Open New Tab",icon:i.Icon.PlusCircle,shortcut:g.newTab,onAction:async()=>{try{await le(),await(0,i.closeMainWindow)()}catch(e){await(0,i.showToast)({style:i.Toast.Style.Failure,title:"Failed to open new tab",message:e instanceof Error?e.message:String(e)})}}})}function xe({subject:e="List",revalidate:t}){return(0,m.jsx)(i.Action,{title:`Reload ${e}`,icon:i.Icon.ArrowClockwise,shortcut:i.Keyboard.Shortcut.Common.Refresh,onAction:async()=>{await(0,i.showToast)({style:i.Toast.Style.Animated,title:`Reloading ${e.toLowerCase()}\u2026`});try{await Promise.resolve(t()),await(0,i.showToast)({style:i.Toast.Style.Success,title:`${e} reloaded`})}catch(r){await(0,i.showToast)({style:i.Toast.Style.Failure,title:`Failed to reload ${e.toLowerCase()}`,message:r instanceof Error?r.message:String(r)})}}})}function Ie({tab:e,mutate:t,revalidate:r,pendingCloseIdsRef:n}){return S?(0,m.jsx)(i.Action,{title:"Close Tab",icon:i.Icon.XMarkCircle,shortcut:g.closeTab,onAction:async()=>{n.current.add(e.id),await(0,i.showToast)({style:i.Toast.Style.Animated,title:"Closing tab"});try{if(await t(void 0,{optimisticUpdate(a){return a?a.filter(T=>T.id!==e.id):[]},rollbackOnError:!1,shouldRevalidateAfter:!1}),!await O(e.id))throw new Error("Tab not found or failed to close");let s=await Ee(r,[e.id]);s&&n.current.delete(e.id),await(0,i.showToast)({style:i.Toast.Style.Success,title:s?"Tab closed":"Tab close pending"})}catch(o){n.current.delete(e.id);try{await Promise.resolve(r())}catch{await t(void 0,{optimisticUpdate(s){return s?s.some(a=>a.id===e.id)?s:[e,...s]:[e]},rollbackOnError:!1,shouldRevalidateAfter:!1})}await(0,i.showToast)({style:i.Toast.Style.Failure,title:"Failed to close tab",message:o instanceof Error?o.message:String(o)})}}}):null}function Ce({tab:e}){return(0,m.jsx)(F,{title:"Open in New Tab",url:e.url,icon:i.Icon.PlusCircle,shortcut:g.openInNewTab})}function ke({tab:e}){return(0,m.jsx)(i.Action.CopyToClipboard,{title:"Copy URL",content:e.url,shortcut:g.copyUrl})}function ve({tab:e}){return(0,m.jsx)(i.Action.CopyToClipboard,{title:"Copy Title",content:e.title||"",shortcut:g.copyTitle})}function We({tabs:e,mutate:t,revalidate:r,pendingCloseIdsRef:n}={}){return S?(0,m.jsx)(i.Action,{title:"Deduplicate Tabs",icon:i.Icon.Filter,shortcut:g.deduplicateTabs,onAction:async()=>{try{let o=e??await we(),s=new Set,a=[];for(let u of o)s.has(u.url)?a.push(u):s.add(u.url);if(a.length===0){await(0,i.showToast)({style:i.Toast.Style.Success,title:"No duplicate tabs"});return}await(0,i.showToast)({style:i.Toast.Style.Animated,title:`Closing ${a.length} duplicate tab${a.length===1?"":"s"}`});let T=a.map(u=>u.id),d=t&&r&&n?{mutate:t,revalidate:r,pendingCloseIdsRef:n}:void 0;if(d)for(let u of T)d.pendingCloseIdsRef.current.add(u);let y=[];try{d&&await d.mutate(void 0,{optimisticUpdate(u){if(!u)return[];let I=new Set(T);return u.filter(Fe=>!I.has(Fe.id))},rollbackOnError:!1,shouldRevalidateAfter:!1});for(let u of a)try{await O(u.id)?y.push(u.id):d&&d.pendingCloseIdsRef.current.delete(u.id)}catch{d&&d.pendingCloseIdsRef.current.delete(u.id)}}finally{if(d&&await Ee(d.revalidate,y))for(let I of y)d.pendingCloseIdsRef.current.delete(I)}let c=y.length;await(0,i.showToast)({style:c===a.length?i.Toast.Style.Success:i.Toast.Style.Failure,title:c>0?`Closed ${c}/${a.length} duplicate tab${a.length===1?"":"s"}`:"Failed to close duplicates"})}catch(o){await(0,i.showToast)({style:i.Toast.Style.Failure,title:"Failed to deduplicate tabs",message:o instanceof Error?o.message:String(o)})}}}):null}function $e({url:e,name:t}){return(0,m.jsx)(i.Action.CreateQuicklink,{quicklink:{link:e,name:t},shortcut:g.createQuicklink})}async function Ee(e,t,r=3,n=150){if(t.length===0)return!0;for(let o=0;o<r;o+=1){try{let s=await Promise.resolve(e());if(Array.isArray(s)&&Pe(t,s).length===0)return!0}catch{return!1}o<r-1&&await it(n)}return!1}function it(e){return new Promise(t=>setTimeout(t,e))}function Re(e,t){if(!t)return e;let r=t.toLowerCase().split(/\s+/).filter(n=>n.length>0);return r.length===0?e:e.filter(n=>{let o=n.title?.toLowerCase(),s=n.url.toLowerCase();return r.every(a=>o&&o.includes(a)||s.includes(a))})}var l=require("react/jsx-runtime"),He="https://www.raycast.com/browser-extension";function Oe(){let[e,t]=(0,x.useState)(""),{data:r,freshTabs:n,isLoading:o,mutate:s,revalidate:a}=he(),T=(0,x.useRef)(Te);(0,x.useEffect)(()=>{n&&ye(T.current,n)},[n]);let d=ge(r,T.current),y=d?Re(d,e):[];return(0,l.jsxs)(f.List,{isLoading:o,searchBarPlaceholder:"Search tabs by title or URL...",searchText:e,onSearchTextChange:t,children:[y.length===0&&!o&&(0,l.jsx)(f.List.EmptyView,{icon:f.Icon.Window,title:"No Tabs Found",description:S?"Make sure your browser is running with open tabs":"On Windows, tabs come from Raycast's browser extension \u2014 install it in Helium and make sure Helium is running. It reports tabs from every browser it is installed in, so tabs from other browsers can appear here too.",actions:S?void 0:(0,l.jsxs)(f.ActionPanel,{children:[(0,l.jsx)(F,{title:"Get Raycast Browser Extension",icon:f.Icon.Download,url:He}),(0,l.jsx)(f.Action.CopyToClipboard,{title:"Copy Link",content:He})]})}),y.map(c=>(0,l.jsx)(f.List.Item,{id:c.id,title:c.title||"Untitled",subtitle:c.url,keywords:[c.url,c.title||""],icon:c.favicon||(0,Ne.getFavicon)(c.url,{fallback:f.Icon.Globe}),actions:(0,l.jsxs)(f.ActionPanel,{children:[(0,l.jsx)(Ae,{tab:c}),(0,l.jsx)(Se,{}),(0,l.jsx)(Ie,{tab:c,mutate:s,revalidate:a,pendingCloseIdsRef:T}),(0,l.jsx)(Ce,{tab:c}),(0,l.jsx)(ke,{tab:c}),(0,l.jsx)(ve,{tab:c}),(0,l.jsx)($e,{url:c.url,name:c.title||"Untitled"}),(0,l.jsx)(xe,{subject:"Tabs",revalidate:a}),(0,l.jsx)(We,{tabs:d,mutate:s,revalidate:a,pendingCloseIdsRef:T})]})},c.id))]})}
+  `;await(0,A.runAppleScript)(i)}var de=require("child_process"),pe=require("fs");var oe=require("@raycast/api"),ne=require("path"),se=require("fs/promises"),ae=require("child_process");async function ie(e,...t){if(process.platform!=="win32")return Promise.reject(new Error("Rust functions are not supported on macOS"));let i=(0,ne.join)(oe.environment.assetsPath,"compiled_raycast_rust","helium-windows.exe");return await(0,se.chmod)(i,"755"),new Promise((r,o)=>{let s=(0,ae.spawn)(i,[e],{stdio:["pipe","pipe","pipe"]}),a=[],c=[];s.stdout?.on("data",d=>{a.push(d.toString())}),s.stderr?.on("data",d=>{c.push(d.toString())}),s.on("exit",d=>{if(d===0)try{let u=a.join("").trim();u.length!=0?r(JSON.parse(u)):r(null)}catch(u){let l=new v("Failed to deserialize result from JSON: "+u.message);l.stdout=a.join("").trim(),l.stderr=c.join("").trim(),o(l)}else{let u=new v(c.join("").trim()||a.join("").trim()||"Could not get any data");u.stdout=a.join("").trim(),u.stderr=c.join("").trim(),o(u)}}),s.on("error",d=>{o(d)});try{let d=JSON.stringify(t);s.stdin.write(d),s.stdin.end()}catch(d){o(new v("Failed to serialize input to JSON: "+d.message))}})}var ce={switch_tab:async(e,t)=>await ie("switch_tab",e,t),new_tab:async e=>await ie("new_tab",e)},le=ce.switch_tab,ue=ce.new_tab;var v=class extends Error{constructor(t){super(t),this.name="RustError"}};var ct="chrome://new-tab-page/";function fe(e){let t=H(),i=X(),r=i&&(0,pe.existsSync)(i)?[`--user-data-dir=${i}`]:[];return new Promise((o,s)=>{let a=(0,de.spawn)(t,[...r,...e],{detached:!0,stdio:"ignore",windowsHide:!1});a.once("error",c=>s(new Error(`Could not start Helium at ${t}: ${c.message}`))),a.once("spawn",()=>{a.unref(),o()})})}async function me(e){await fe([e])}async function we(e){return await le(H(),e),!0}async function be(){!D()&&await ue(H())||await fe([ct])}var S=!w,ut="Closing Helium tabs is only available on macOS";async function he(e){return w?me(e):re(e)}async function Te(){return w?be():te()}async function ye(){return w?[]:Y()}async function ge(e){return w?we(e.title):Z(e.id)}async function M(e){if(w)throw new Error(ut);return ee(e)}function xe(e){return e.map(t=>({id:String(t.id),url:t.url,title:t.title||"",favicon:t.favicon}))}function Pe(e,t){let i=new Map;for(let r of t)r.favicon&&!i.has(r.url)&&i.set(r.url,r.favicon);return e.map(r=>({id:r.heliumId,url:r.url,title:r.title||"",favicon:i.get(r.url)}))}function Ae(){return P.environment.canAccess(P.BrowserExtension)}async function E(){if(w)return Ae()?xe(await P.BrowserExtension.getTabs()):[];let[e,t]=await Promise.all([ye(),Ae()?dt(P.BrowserExtension.getTabs(),250,[]).catch(()=>[]):Promise.resolve([])]);return Pe(e,t)}async function Ce(){try{return await E()}catch(e){return await(0,Se.showError)(e,{title:"Failed to Get Tabs"}),[]}}async function dt(e,t,i){let r;try{return await Promise.race([e,new Promise(o=>{r=setTimeout(()=>o(i),t)})])}finally{r&&clearTimeout(r)}}function ke(){let[e,t]=(0,U.useState)(),i=(0,ve.useCachedPromise)(E,[],{initialData:[],keepPreviousData:!0,failureToastOptions:{title:"Failed to Get Tabs"},onData:t}),r=(0,U.useCallback)(async()=>{let o=await E();return t(o),await i.mutate(Promise.resolve(o),{optimisticUpdate:()=>o,rollbackOnError:!1,shouldRevalidateAfter:!1}),o},[i.mutate]);return{data:i.data??[],freshTabs:e,isLoading:i.isLoading,mutate:i.mutate,revalidate:r}}var T=require("@chrismessina/raycast-kit"),k=require("@chrismessina/raycast-kit/plural"),n=require("@raycast/api");var Re=new Set;function Ie(e,t){return t.size===0?e:e.filter(i=>!t.has(i.id))}function He(e,t){let i=new Set(t.map(o=>o.id)),r=[];for(let o of e)i.has(o)||(e.delete(o),r.push(o));return r}function Ee(e,t){let i=new Set(t.map(r=>r.id));return[...e].filter(r=>i.has(r))}function y(e,t,i){return{macOS:{modifiers:e,key:i},Windows:{modifiers:t,key:i}}}var g={newTab:y(["cmd"],["ctrl"],"n"),closeTab:y(["cmd","shift"],["ctrl","shift"],"w"),deduplicateTabs:y(["cmd","shift","ctrl"],["ctrl","shift","alt"],"w"),openInNewTab:y(["cmd","shift"],["ctrl","shift"],"o"),openInDefaultBrowser:y(["cmd","opt"],["ctrl","alt"],"o"),copyUrl:y(["cmd","shift"],["ctrl","shift"],"c"),copyTitle:y(["cmd","opt"],["ctrl","alt"],"c"),copyQuery:y(["cmd","opt"],["ctrl","alt"],"c"),copyAsMarkdown:y(["cmd","ctrl"],["alt","shift"],"c"),createQuicklink:y(["cmd","shift"],["ctrl","shift"],"q")};var b=require("react/jsx-runtime");function W({title:e,url:t,icon:i,shortcut:r}){return w?(0,b.jsx)(n.Action,{title:e,icon:i??n.Icon.Globe,shortcut:r,onAction:async()=>{try{await he(t),await(0,n.closeMainWindow)()}catch(o){await(0,T.showError)(o,{title:"Failed to open in Helium"})}}}):(0,b.jsx)(n.Action.Open,{title:e,target:t,application:J(),icon:i,shortcut:r})}function Ue({tab:e}){return(0,b.jsx)(n.Action,{title:"Switch to Tab",icon:n.Icon.ArrowRight,onAction:async()=>{try{if(await ge(e)){await(0,n.closeMainWindow)();return}await(0,T.showError)(new Error("The tab may have been closed. Refresh the list and try again."),{title:"Tab not found"})}catch(t){await(0,T.showError)(t,{title:"Failed to switch to tab"})}}})}function Be(){return(0,b.jsx)(n.Action,{title:"Open New Tab",icon:n.Icon.PlusCircle,shortcut:g.newTab,onAction:async()=>{try{await Te(),await(0,n.closeMainWindow)()}catch(e){await(0,T.showError)(e,{title:"Failed to open new tab"})}}})}function Oe({subject:e="List",revalidate:t}){return(0,b.jsx)(n.Action,{title:`Reload ${e}`,icon:n.Icon.ArrowClockwise,shortcut:n.Keyboard.Shortcut.Common.Refresh,onAction:async()=>{let i=await(0,n.showToast)({style:n.Toast.Style.Animated,title:`Reloading ${e.toLowerCase()}\u2026`});try{await Promise.resolve(t()),await(0,n.showToast)({style:n.Toast.Style.Success,title:`${e} reloaded`})}catch(r){(0,T.failToast)(i,r,{title:`Failed to reload ${e.toLowerCase()}`})}}})}function Le({tab:e,mutate:t,revalidate:i,pendingCloseIdsRef:r}){return S?(0,b.jsx)(n.Action,{title:"Close Tab",icon:n.Icon.XMarkCircle,shortcut:g.closeTab,onAction:async()=>{r.current.add(e.id);let o=await(0,n.showToast)({style:n.Toast.Style.Animated,title:"Closing tab"});try{if(await t(void 0,{optimisticUpdate(c){return c?c.filter(d=>d.id!==e.id):[]},rollbackOnError:!1,shouldRevalidateAfter:!1}),!await M(e.id))throw new Error("Tab not found or failed to close");let a=await We(i,[e.id]);a&&r.current.delete(e.id),await(0,n.showToast)({style:n.Toast.Style.Success,title:a?"Tab closed":"Tab close pending"})}catch(s){r.current.delete(e.id);try{await Promise.resolve(i())}catch{await t(void 0,{optimisticUpdate(a){return a?a.some(c=>c.id===e.id)?a:[e,...a]:[e]},rollbackOnError:!1,shouldRevalidateAfter:!1})}(0,T.failToast)(o,s,{title:"Failed to close tab"})}}}):null}function Ne({tab:e}){return(0,b.jsx)(W,{title:"Open in New Tab",url:e.url,icon:n.Icon.PlusCircle,shortcut:g.openInNewTab})}function _e({tab:e}){return(0,b.jsx)(n.Action.CopyToClipboard,{title:"Copy URL",content:e.url,shortcut:g.copyUrl})}function De({tab:e}){return(0,b.jsx)(n.Action.CopyToClipboard,{title:"Copy Title",content:e.title||"",shortcut:g.copyTitle})}function Fe({tabs:e,mutate:t,revalidate:i,pendingCloseIdsRef:r}={}){return S?(0,b.jsx)(n.Action,{title:"Deduplicate Tabs",icon:n.Icon.Filter,shortcut:g.deduplicateTabs,onAction:async()=>{let o;try{let s=e??await Ce(),a=new Set,c=[];for(let f of s)a.has(f.url)?c.push(f):a.add(f.url);if(c.length===0){await(0,n.showToast)({style:n.Toast.Style.Success,title:"No duplicate tabs"});return}o=await(0,n.showToast)({style:n.Toast.Style.Animated,title:`Closing ${(0,k.countOf)(c.length,"duplicate tab")}`});let d=c.map(f=>f.id),u=t&&i&&r?{mutate:t,revalidate:i,pendingCloseIdsRef:r}:void 0;if(u)for(let f of d)u.pendingCloseIdsRef.current.add(f);let l=[];try{u&&await u.mutate(void 0,{optimisticUpdate(f){if(!f)return[];let I=new Set(d);return f.filter(je=>!I.has(je.id))},rollbackOnError:!1,shouldRevalidateAfter:!1});for(let f of c)try{await M(f.id)?l.push(f.id):u&&u.pendingCloseIdsRef.current.delete(f.id)}catch{u&&u.pendingCloseIdsRef.current.delete(f.id)}}finally{if(u&&await We(u.revalidate,l))for(let I of l)u.pendingCloseIdsRef.current.delete(I)}let R=l.length,$=`Closed ${R}/${c.length} duplicate ${(0,k.plural)(c.length,"tab")}`;R===c.length?(o.style=n.Toast.Style.Success,o.title=$):(0,T.failToast)(o,new Error(`${(0,k.countOf)(c.length-R,"tab")} could not be closed. Refresh and try again.`),{title:R>0?$:"Failed to close duplicates"})}catch(s){o?(0,T.failToast)(o,s,{title:"Failed to deduplicate tabs"}):await(0,T.showError)(s,{title:"Failed to deduplicate tabs"})}}}):null}function Me({url:e,name:t}){return(0,b.jsx)(n.Action.CreateQuicklink,{quicklink:{link:e,name:t},shortcut:g.createQuicklink})}async function We(e,t,i=3,r=150){if(t.length===0)return!0;for(let o=0;o<i;o+=1){try{let s=await Promise.resolve(e());if(Array.isArray(s)&&Ee(t,s).length===0)return!0}catch{return!1}o<i-1&&await pt(r)}return!1}function pt(e){return new Promise(t=>setTimeout(t,e))}function $e(e,t){if(!t)return e;let i=t.toLowerCase().split(/\s+/).filter(r=>r.length>0);return i.length===0?e:e.filter(r=>{let o=r.title?.toLowerCase(),s=r.url.toLowerCase();return i.every(a=>o&&o.includes(a)||s.includes(a))})}var p=require("react/jsx-runtime"),Ke="https://www.raycast.com/browser-extension";function Qe(){let[e,t]=(0,C.useState)(""),{data:i,freshTabs:r,isLoading:o,mutate:s,revalidate:a}=ke(),c=(0,C.useRef)(Re);(0,C.useEffect)(()=>{r&&He(c.current,r)},[r]);let d=Ie(i,c.current),u=d?$e(d,e):[];return(0,p.jsxs)(m.List,{isLoading:o,searchBarPlaceholder:"Search tabs by title or URL...",searchText:e,onSearchTextChange:t,children:[u.length===0&&!o&&(0,p.jsx)(m.List.EmptyView,{icon:m.Icon.Window,title:"No Tabs Found",description:S?"Make sure your browser is running with open tabs":"On Windows, tabs come from Raycast's browser extension \u2014 install it in Helium and make sure Helium is running. It reports tabs from every browser it is installed in, so tabs from other browsers can appear here too.",actions:S?void 0:(0,p.jsxs)(m.ActionPanel,{children:[(0,p.jsx)(W,{title:"Get Raycast Browser Extension",icon:m.Icon.Download,url:Ke}),(0,p.jsx)(m.Action.CopyToClipboard,{title:"Copy Link",content:Ke})]})}),u.map(l=>(0,p.jsx)(m.List.Item,{id:l.id,title:l.title||"Untitled",subtitle:l.url,keywords:[l.url,l.title||""],icon:l.favicon||(0,Ge.getFavicon)(l.url,{fallback:m.Icon.Globe}),actions:(0,p.jsxs)(m.ActionPanel,{children:[(0,p.jsxs)(m.ActionPanel.Section,{children:[(0,p.jsx)(Ue,{tab:l}),(0,p.jsx)(Be,{}),(0,p.jsx)(Le,{tab:l,mutate:s,revalidate:a,pendingCloseIdsRef:c}),(0,p.jsx)(Ne,{tab:l})]}),(0,p.jsx)(_e,{tab:l}),(0,p.jsx)(De,{tab:l}),(0,p.jsx)(Me,{url:l.url,name:l.title||"Untitled"}),(0,p.jsx)(Fe,{tabs:d,mutate:s,revalidate:a,pendingCloseIdsRef:c}),(0,p.jsx)(Oe,{subject:"Tabs",revalidate:a})]})},l.id))]})}

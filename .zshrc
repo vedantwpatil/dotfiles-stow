@@ -105,6 +105,9 @@ zinit ice wait lucid as"command" from"gh-r" mv"tealdeer* -> tldr" pick"tldr"
 zinit load tealdeer-rs/tealdeer
 
 # --- ZOXIDE (smarter cd) — eager so `cd` works from the first command ---
+# Store real paths so ~/.config/<x> (a stow symlink) is recorded, and jumped to,
+# as its ~/dotfiles/.config/<x> target.
+export _ZO_RESOLVE_SYMLINKS=1
 zinit ice as"program" from"gh-r" pick"zoxide" \
     atclone"./zoxide init zsh --cmd cd > init.zsh" \
     atpull"%atclone" \

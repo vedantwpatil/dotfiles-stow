@@ -1,3 +1,55 @@
+-- Snacks centers each header line on its own and re-renders on resize, so rows
+-- with different baked-in indents drift apart (and clip unevenly) as the window
+-- narrows. Trim the indents, pad every row to one width so the block centers as
+-- a unit, then shrink to fit: drop the Zs first, fall back to plain text last.
+-- Snacks pads anything narrower than opts.width up to it, hence the max().
+-- Right pane: scizor sprite is 30 cols wide, drawn 8 cols into its slot.
+local SPRITE = { indent = 8, width = 30 }
+
+local function logo(self)
+  local width = vim.api.nvim_strwidth
+  local rows = {}
+  for line in vim.gsplit(self.opts.preset.header, "\n", { plain = true }) do
+    if line:find("%S") then
+      rows[#rows + 1] = vim.trim(line)
+    end
+  end
+  local function block()
+    local w = 0
+    for _, r in ipairs(rows) do
+      w = math.max(w, width(r))
+    end
+    local out = {}
+    for i, r in ipairs(rows) do
+      out[i] = r .. (" "):rep(w - width(r))
+    end
+    return table.concat(out, "\n"), w
+  end
+  local text, w = block()
+  if math.max(w, self.opts.width) > self._size.width then
+    for i, r in ipairs(rows) do
+      rows[i] = r:gsub("%s+[Zz]$", "")
+    end
+    text, w = block()
+  end
+  if math.max(w, self.opts.width) > self._size.width then
+    text, w = "LazyVim", 7
+  end
+  -- Snacks centers the pane slots (opts.width each), not what is drawn: the logo
+  -- overhangs its slot and the sprite fills only part of the right one, so the
+  -- visible block drifts left. Center the visible extent instead; with a single
+  -- pane Snacks' own centering is already right.
+  local slot, gap = self.opts.width, self.opts.pane_gap
+  if math.floor((self._size.width + gap) / (slot + gap)) >= 2 then
+    local overhang = w > slot and math.floor((w - slot) / 2) or 0
+    local visible = overhang + slot + gap + SPRITE.indent + SPRITE.width
+    self.opts.col = math.floor((self._size.width - visible) / 2) + overhang
+  else
+    self.opts.col = nil
+  end
+  return { header = text, padding = 2 }
+end
+
 return {
   {
     "neovim/nvim-lspconfig",
@@ -65,7 +117,30 @@ return {
       vim.g.vimtex_compiler_method = "latexmk"
     end,
   },
-  { "folke/noice.nvim", enabled = true },
+  {
+    "folke/noice.nvim",
+    enabled = true,
+    -- Noice owns <c-f> (LSP doc scroll) and re-sets it on load, so override it
+    -- here. Doc scroll still wins when a popup is open; otherwise zoom the Rex
+    -- pane (Rex hands ctrl+f to nvim, see ~/.config/rex/init.lua).
+    keys = {
+      {
+        "<c-f>",
+        function()
+          if require("noice.lsp").scroll(4) then
+            return
+          end
+          if vim.env.REX_BLOCK then
+            vim.system({ "rex", "zoom" })
+          else
+            vim.cmd("normal! \6")
+          end
+        end,
+        mode = "n",
+        desc = "Scroll Forward / Zoom Rex pane",
+      },
+    },
+  },
   {
     "nvim-neo-tree/neo-tree.nvim",
     enabled = false,
@@ -77,14 +152,14 @@ return {
     opts = {
       dashboard = {
         sections = {
-          { section = "header" },
+          logo,
           {
             section = "terminal",
             -- cmd = "pokemon=(scizor dragapult haxorus zekrom gene); pokemon-colorscripts -n ${pokemon[$RANDOM % ${#pokemon[@]} + 1]} --no-title; sleep .1",
             cmd = "pokemon-colorscripts -n scizor --no-title; sleep .1",
             random = 10,
             pane = 2,
-            indent = 8,
+            indent = SPRITE.indent,
             height = 30,
           },
           { section = "keys", gap = 1, padding = 1 },
@@ -92,10 +167,10 @@ return {
         },
         preset = {
           header = [[
-                ██╗      █████╗ ███████╗██╗    ██╗██╗    ██╗██╗███╗   ███╗          Z
-            ██║     ██╔══██╗╚══███╔╝╚██╗  ██╔╝██║    ██║██║████╗ ████║      Z
-        ██║     ███████║  ███╔╝  ╚████╔╝  ██║    ██║██║██╔████╔██║  z
-        ██║     ██╔══██║ ███╔╝    ╚██╔╝   ╚██╗ ██╔╝ ██║██║╚██╔╝██║ z
+      ██╗      █████╗ ███████╗██╗    ██╗██╗    ██╗██╗███╗   ███╗          Z
+      ██║     ██╔══██╗╚══███╔╝╚██╗  ██╔╝██║    ██║██║████╗ ████║      Z
+      ██║     ███████║  ███╔╝  ╚████╔╝  ██║    ██║██║██╔████╔██║  z
+      ██║     ██╔══██║ ███╔╝    ╚██╔╝   ╚██╗ ██╔╝ ██║██║╚██╔╝██║ z
       ███████╗██║  ██║███████╗   ██║     ╚████╔╝  ██║██║ ╚═╝ ██║
       ╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝      ╚═══╝   ╚═╝╚═╝     ╚═╝
           ]],
