@@ -102,6 +102,7 @@ cleanup = true
 "Cleanup Old Simulators" = "/usr/bin/xcrun simctl delete unavailable"
 "NPM Cache Clean" = "/opt/homebrew/bin/npm cache clean --force"
 "PNPM Store Prune" = "/opt/homebrew/bin/pnpm store prune"
+"Mole Clean" = "/opt/homebrew/bin/mo clean"
 
 
 [python]

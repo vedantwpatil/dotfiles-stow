@@ -49,7 +49,9 @@
     "0xdhrv",
     "ernest0n",
     "raycast_0ukl",
-    "olafvanmidden"
+    "olafvanmidden",
+    "Berenger",
+    "Robot-Inventor"
   ],
   "pastContributors": [
     "Lemon",
@@ -210,6 +212,13 @@
       "title": "Create Release",
       "description": "Create a release in one of your GitHub repositories.",
       "mode": "view"
+    },
+    {
+      "name": "create-repository",
+      "title": "Create Repository",
+      "description": "Create a repository on your GitHub account or in one of your organizations",
+      "mode": "view",
+      "disabledByDefault": true
     },
     {
       "name": "search-repositories",
@@ -2045,6 +2054,63 @@
         ]
       },
       "confirmation": false
+    },
+    {
+      "name": "create-repository",
+      "title": "Create Repository",
+      "description": "Create a repository on the user's account or in one of their organizations",
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name of the repository to create, without the owner (e.g. \"my-project\", not \"octocat/my-project\")."
+          },
+          "description": {
+            "type": "string",
+            "description": "A short description of the repository."
+          },
+          "private": {
+            "type": "boolean",
+            "description": "Whether the repository is private. Defaults to true. Only set it to false when the user explicitly asks for a public repository."
+          },
+          "owner": {
+            "type": "string",
+            "description": "The login of the organization that will own the repository. Omit it to create the repository on the authenticated user's personal account."
+          },
+          "autoInit": {
+            "type": "boolean",
+            "description": "Whether to create an initial commit with an empty README. Defaults to false."
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "cloneUrl": {
+            "type": "string"
+          },
+          "private": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fullName",
+          "url",
+          "cloneUrl",
+          "private"
+        ]
+      },
+      "confirmation": true
     }
   ],
   "ai": {
@@ -2056,6 +2122,37 @@
     ],
     "instructions": "- Always format pull requests and issues as markdown links: [pull-request-title](https://github.com/:org/:repo/pull/:number) and [issue-title](https://github.com/:org/:repo/issues/:number).\\n- IMPORTANT: Use repo name from user input ONLY when it is in format `owner/repo`. Otherwise always search for repos using `search-repositories` tool as a first step and use the best match. When user ask for any action with issue, always use `search-issues` to get the actual `issueId`. When user ask for any action with pull request, always use `search-pull-requests` to get the actual `pullRequestId`",
     "evals": [
+      {
+        "input": "@github create a repository called raycast-playground",
+        "mocks": {
+          "create-repository": {
+            "fullName": "octocat/raycast-playground",
+            "url": "https://github.com/octocat/raycast-playground",
+            "cloneUrl": "https://github.com/octocat/raycast-playground.git",
+            "private": true
+          }
+        },
+        "expected": [
+          {
+            "callsTool": {
+              "name": "create-repository",
+              "arguments": {
+                "name": "raycast-playground"
+              }
+            }
+          },
+          {
+            "not": {
+              "callsTool": {
+                "name": "create-repository",
+                "arguments": {
+                  "private": false
+                }
+              }
+            }
+          }
+        ]
+      },
       {
         "input": "@github what's in my inbox?",
         "mocks": {

@@ -333,9 +333,6 @@
             "uri": {
               "type": "string"
             },
-            "description": {
-              "type": "string"
-            },
             "icon": {
               "type": "string"
             }
@@ -343,7 +340,6 @@
           "required": [
             "title",
             "uri",
-            "description",
             "icon"
           ]
         }
@@ -363,6 +359,53 @@
           "query": {
             "type": "string",
             "description": "What the user typed in the Issues mention search, empty for recently updated issues."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "uri": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "uri",
+            "icon"
+          ]
+        }
+      },
+      "confirmation": false
+    },
+    {
+      "name": "search-project-mentions",
+      "title": "Projects",
+      "description": "Search Linear projects by name to mention in AI Chat. Shows your active projects first when the query is empty.",
+      "functionalities": [
+        "AI mention search"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the user typed in the Projects mention search, empty for your active projects."
           }
         },
         "required": [

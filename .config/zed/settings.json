@@ -39,7 +39,7 @@
   // Closest match to kanagawa-paper-ink (exact fork not ported to Zed).
   // Needs "Kanagawa Themes" extension installed. Swap to "Kanagawa Wave" if
   // Dragon reads too flat once you see it.
-  "theme": "Ayu Dark",
+  "theme": "Gruvbox Dark Hard",
 
   // --- mirrors nvim/lua/config/options.lua ---
   // hybrid line numbers (number + relativenumber in nvim)
