@@ -53,7 +53,47 @@ end
 return {
   {
     "neovim/nvim-lspconfig",
-    opts = { inlay_hints = { enabled = false } },
+    opts = function(_, opts)
+      opts.inlay_hints = vim.tbl_deep_extend("force", opts.inlay_hints or {}, { enabled = false })
+      if vim.fn.has("mac") == 1 then
+        local cuda_stubs = vim.fn.stdpath("config") .. "/cuda-stubs"
+        opts.servers = opts.servers or {}
+        opts.servers.clangd = vim.tbl_deep_extend("force", opts.servers.clangd or {}, {
+          filetypes = { "c", "cpp", "objc", "objcpp", "proto" },
+        })
+        opts.servers.clangd_cuda = {
+          mason = false,
+          filetypes = { "cuda" },
+          cmd = {
+            "clangd",
+            "--background-index",
+            "--completion-style=detailed",
+            "--function-arg-placeholders",
+            "--fallback-style=llvm",
+          },
+          root_markers = { "compile_commands.json", "compile_flags.txt", ".clangd", ".git" },
+          capabilities = { offsetEncoding = { "utf-16" } },
+          init_options = {
+            usePlaceholders = true,
+            completeUnimported = true,
+            clangdFileStatus = true,
+            fallbackFlags = {
+              "-xcuda",
+              "--cuda-gpu-arch=sm_75",
+              "-nocudalib",
+              "-nocudainc",
+              "-I" .. cuda_stubs,
+              "-include",
+              cuda_stubs .. "/cuda_runtime.h",
+            },
+          },
+        }
+      end
+    end,
+  },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = { ensure_installed = { "cuda" } },
   },
   {
     -- LazyVim's lang.rust extra runs rust_analyzer through rustaceanvim,
@@ -164,7 +204,7 @@ return {
     enabled = true,
     opts = function(_, opts)
       -- Keep LazyVim's theme/loading logic, but override the visuals
-      opts.options.theme = "kanagawa-paper-ink"
+      opts.options.theme = vim.g.neorex and "neorex" or "kanagawa-paper-ink"
       opts.options.component_separators = ""
       opts.options.section_separators = ""
       -- globalstatus = true is already handled by LazyVim by default

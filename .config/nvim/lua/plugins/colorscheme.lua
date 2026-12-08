@@ -242,6 +242,11 @@ return {
     end,
     config = function(_, opts)
       require("kanagawa-paper").setup(opts)
+      -- inside neorex use its palette-only scheme so Neovim follows Rex's theme
+      if vim.g.neorex then
+        vim.cmd("colorscheme neorex")
+        return
+      end
       vim.cmd("colorscheme kanagawa-paper-ink")
 
       -- kanagawa-paper only sets these on its cached path, so :terminal keeps the

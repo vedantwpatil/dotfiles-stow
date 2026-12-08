@@ -11,7 +11,7 @@ local function nav(tmux_cmd, wincmd, rex_dir)
     local win = vim.api.nvim_get_current_win()
     vim.cmd("wincmd " .. wincmd)
     if vim.api.nvim_get_current_win() == win then
-      vim.system({ "rex", "focus", rex_dir, "-s", vim.env.REX_SESSION })
+      vim.system({ "rex", "focus", rex_dir })
     end
   end
 end

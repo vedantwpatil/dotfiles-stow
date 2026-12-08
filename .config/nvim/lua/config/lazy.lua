@@ -37,6 +37,8 @@ require("lazy").setup({
   }, -- automatically check for plugin updates
   performance = {
     rtp = {
+      -- lazy rebuilds 'runtimepath', so keep neorex's colorscheme/lualine theme (nil outside neorex)
+      paths = { vim.g.neorex_runtime },
       -- disable some rtp plugins
       disabled_plugins = {
         "gzip",
