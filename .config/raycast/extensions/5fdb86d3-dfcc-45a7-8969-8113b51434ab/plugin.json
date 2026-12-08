@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "bitwarden",
-  "description": "Access your Bitwarden vault directly from Raycast",
+  "description": "Search your Bitwarden password vault, copy passwords, usernames and TOTP codes, generate passwords, and create or receive Sends.",
   "author": {
     "name": "jomifepe"
   },

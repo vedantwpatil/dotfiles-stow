@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "speedtest",
   "title": "Speedtest",
-  "description": "Test the performance and quality of your internet connection via speedtest.net",
+  "description": "Run an internet speed test with Speedtest.net and check your download and upload speed, ping, jitter and packet loss.",
   "icon": "speedtest.png",
   "author": "tonka3000",
   "contributors": [
@@ -12,7 +12,8 @@
     "aliaksandr_zhebit",
     "xilopaint",
     "alexi.build",
-    "luarmr"
+    "luarmr",
+    "radouane-tamouss"
   ],
   "license": "MIT",
   "categories": [
@@ -33,12 +34,51 @@
       "title": "Run Speed Test",
       "description": "Measure the current internet connection's download speed, upload speed, ping, jitter, and packet loss. Each call starts a new speed test.",
       "instructions": "Run a new Ookla speed test and return the final connection measurements.",
+      "output": {
+        "type": "object",
+        "properties": {
+          "download": {
+            "type": "string"
+          },
+          "upload": {
+            "type": "string"
+          },
+          "pingMs": {
+            "type": "number"
+          },
+          "jitterMs": {
+            "type": "number"
+          },
+          "packetLossPercent": {
+            "type": "number"
+          },
+          "isp": {
+            "type": "string"
+          },
+          "server": {
+            "type": "string"
+          },
+          "resultUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "download",
+          "upload",
+          "pingMs",
+          "jitterMs",
+          "packetLossPercent",
+          "isp",
+          "server",
+          "resultUrl"
+        ]
+      },
       "confirmation": false
     }
   ],
   "dependencies": {
     "@raycast/api": "^1.104.0",
-    "extract-zip": "^2.0.1",
+    "@raycast/utils": "^2.3.3",
     "sha256-file": "^1.0.0",
     "tar": "^7.5.22"
   },

@@ -1,5 +1,36 @@
 # Roadmap / decision log
 
+## sketchybar cleanup (2026-11-16)
+
+- **Window-state indicator was dead.** `plugins/yabai.sh` (tiled / fullscreen
+  zoom / parent zoom / float / stack icon) only runs on the custom
+  `window_focus` event, which nothing ever triggered. Fixed: `yabairc` has
+  `window_focused` and `space_changed` signals that run
+  `sketchybar --trigger window_focus`, and `alt - f` in `skhdrc` triggers it
+  after toggling. `alt - t` (float) does not trigger it yet, so that icon
+  updates on the next focus change. Parent zoom and stack have no skhd
+  binding, so those two states are unreachable.
+- **Float icon was invisible:** `$MAGENTA` was commented out in `colors.sh`
+  (Catppuccin leftover). Now defined.
+- **`colors.sh` migrated to the full Kanagawa Paper Ink palette** (upstream
+  `thesimonho/kanagawa-paper.nvim`, `extras/tailwind/kanagawa-paper-ink.css`)
+  under `INK_*` names; the Catppuccin Mocha block and Catppuccin-named
+  aliases are gone. Generic names the scripts use (`BLUE`, `GREEN`, ...)
+  map onto it. Visible changes: `BLUE` is now `#658594` (was dragonBlue2
+  `#859fac`), `BACKGROUND_2` is `INK_DIVIDER` `#625e5a` (was `#54546D`).
+- **Removed:** the rift sketchybar variants (`items/spaces-rift.sh`,
+  `items/layout-rift.sh`, `plugins/space-rift.sh`, `plugins/layout-rift.sh`),
+  the unsourced stats suite (`plugins/stats/`, `items/cpu.sh`), and the C
+  `helper/` (it only fed the cpu items, yet was compiled and launched on every
+  reload). System stats now come from Vorssaint's System monitor. Recover
+  anything from git history.
+- **`yabairc`:** removed duplicate `window_opacity`, `window_opacity_duration`
+  and `window_animation_duration` lines. Opacity / shadow / animation settings
+  still need the scripting addition (disabled, see below), so they are inert.
+- **Still open:** `shift + alt - n` is bound twice in `skhdrc` (new space vs
+  window to next display). `.config/rift/`, the Brewfile entry and the rift
+  binary are untouched. The 5 `GIT_*` icons in `icons.sh` are unused.
+
 ## macOS 27: Option+N workarounds, remove when fixed (2026-10-21)
 
 Two independent macOS 27 (27.0.1) problems break the native Option+1-5
@@ -58,7 +89,8 @@ Rift trial ([rift.md](rift.md)) dropped: too buggy. yabai + skhd live again.
 - `launchctl enable gui/$UID/com.asmvik.yabai` — the label had been left
   disabled, so `yabai --start-service` alone could not bootstrap it.
 - `sketchybarrc` sources `spaces.sh` again; `spaces-rift.sh` /
-  `layout-rift.sh` kept in the tree, unsourced.
+  `layout-rift.sh` kept in the tree, unsourced. *(Resolved 2026-11-16: deleted,
+  see [sketchybar cleanup](#sketchybar-cleanup-2026-11-16).)*
 - Rift binary, `.config/rift/`, Brewfile entry untouched.
 
 **Resolved in place (2026-10-16), kept for history:**

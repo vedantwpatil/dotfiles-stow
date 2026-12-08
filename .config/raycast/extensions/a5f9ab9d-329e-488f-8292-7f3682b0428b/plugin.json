@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "leetcode",
+  "description": "View the LeetCode daily challenge, search problems, pick a random problem by difficulty or topic, and see user profile stats.",
+  "author": {
+    "name": "justin0u0"
+  },
+  "license": "MIT"
+}

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "translate",
-  "description": "Simple translation using Google Translate",
+  "description": "Translate text with Google Translate and auto-detect the language, translate selected text and copy or paste it, or translate into several languages.",
   "author": {
     "name": "gebeto"
   },

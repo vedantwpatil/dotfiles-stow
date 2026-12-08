@@ -10,6 +10,10 @@
 yabai -m signal --add event=display_added   action="$HOME/.config/yabai/restart-dock.sh"
 yabai -m signal --add event=display_removed action="$HOME/.config/yabai/restart-dock.sh"
 
+# Refresh the sketchybar layout/zoom indicator (plugins/yabai.sh) on focus/space change
+yabai -m signal --add event=window_focused action="sketchybar --trigger window_focus"
+yabai -m signal --add event=space_changed  action="sketchybar --trigger window_focus"
+
 # global settings
 yabai -m config mouse_follows_focus off
 yabai -m config focus_follows_mouse off
@@ -35,16 +39,11 @@ yabai -m config window_gap 8
 # modify window shadows (default: on, options: on, off, float)
 yabai -m config window_shadow float
 
-# Enable window transparency
-yabai -m config window_opacity off
+# Window transparency (window_opacity itself is set in global settings above)
 yabai -m config active_window_opacity 0.95
 yabai -m config normal_window_opacity 0.90
 
-# Zero animation durations for instant visual feedback
-yabai -m config window_animation_duration 0.0
-yabai -m config window_opacity_duration 0.0
-
-# Enable window animations
+# Zero animation duration for instant visual feedback
 yabai -m config window_animation_duration 0.0
 
 # apps to not manage (ignore)

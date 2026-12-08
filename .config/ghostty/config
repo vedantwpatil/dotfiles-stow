@@ -2,10 +2,10 @@
 font-size = 15
 
 # Standard and readable 
-# font-family = JetBrains Mono NF 
+font-family = JetBrains Mono NF 
 
 # Slight style and readable 
-font-family = CommitMono NF 
+# font-family = CommitMono Nerd Font 
 
 # Sleek and readable
 # font-family = Geist Mono 

@@ -382,6 +382,17 @@ ros_dev() {
   done
 }
 
+cur() {
+  [[ -z "$1" ]] && { echo "Usage: cu <file.cu>" >&2; return 1; }
+  local f="${1:t}"
+  colab upload "$1" "/content/$f" && colab ssh -- "nvcc -arch=native -lineinfo $f -o /tmp/a.out && /tmp/a.out"
+  local rc=$?
+  local ts=$(date +%s)
+  echo "$ts" > /tmp/colab_last
+  (sleep 1200 && [[ -r /tmp/colab_last && "$(< /tmp/colab_last)" == "$ts" ]] && colab stop --all) >/dev/null 2>&1 &!
+  return $rc
+}
+
 # --- Zinit Maintenance ---
 alias zini='zinit'
 alias zup='zinit self-update && zinit update --parallel && zinit cclear && tldr --update'

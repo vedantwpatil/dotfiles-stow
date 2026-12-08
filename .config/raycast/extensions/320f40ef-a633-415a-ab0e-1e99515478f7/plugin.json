@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spotify-player",
-  "description": "Spotify's most common features, now at your fingertips. Search for music and podcasts, browse your library, and control the playback. Glance at what's currently playing directly from the menu bar.",
+  "description": "Control Spotify playback and volume, search songs, albums and podcasts, browse your library, find lyrics and see what's playing in the menu bar.",
   "author": {
     "name": "mattisssa"
   },

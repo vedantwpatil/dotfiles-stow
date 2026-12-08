@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "github",
-  "description": "Work with issues, pull requests, manage workflows, search repositories and stay on top of notifications",
+  "description": "Search GitHub repositories, create and merge pull requests, manage issues and Actions workflows, and track your GitHub notifications.",
   "author": {
     "name": "thomaslombart"
   },

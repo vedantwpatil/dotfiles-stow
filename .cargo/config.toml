@@ -1,0 +1,25 @@
+# Global Cargo config. See: https://doc.rust-lang.org/cargo/reference/config.html
+
+[build]
+# sccache: shared compilation cache across ALL rust projects. Dependency crates
+# compiled once are reused everywhere (big win with several projects). It passes
+# incremental crates through uncached, so local iteration is unaffected.
+# Inspect with: sccache --show-stats
+rustc-wrapper = "sccache"
+
+[net]
+# Use the system git binary for fetching git dependencies. More reliable than
+# cargo's built-in fetcher and reuses your SSH keys / credential helper.
+git-fetch-with-cli = true
+
+[alias]
+# Strict clippy pass, usable in any project with zero per-project setup:
+# `cargo clippy-strict`. Denies the real panic-causing calls (unwrap/expect/
+# panic!/todo!/unimplemented!/unreachable!) and warns on pedantic + nursery.
+# Deliberately NOT wired via a global clippy.toml/CLIPPY_CONF_DIR: that env
+# var overrides (not merges with) a project's own local clippy.toml, which
+# would silently break any project — like af-debug — that already tunes its
+# own clippy.toml (e.g. allow-unwrap-in-tests). Projects without a local
+# clippy.toml will get test code flagged too under this alias; add a local
+# clippy.toml with `allow-unwrap-in-tests = true` (etc.) there if unwanted.
+clippy-strict = "clippy --workspace --all-targets -- -D clippy::unwrap_used -D clippy::expect_used -D clippy::panic -D clippy::unimplemented -D clippy::todo -D clippy::unreachable -W clippy::pedantic -W clippy::nursery"

@@ -1,176 +1,79 @@
 #!/bin/bash
 
-# Catppuccin Mocha palette
+# Kanagawa Paper Ink
+# Upstream: https://github.com/thesimonho/kanagawa-paper.nvim
+#           (extras/tailwind/kanagawa-paper-ink.css)
+# Format: 0xAARRGGBB
 
-# export BASE=0xff1e1e2e
-# export MANTLE=0xff181825
-# export CRUST=0xff11111b
-#
-# export TEXT=0xffcdd6f4
-# export SUBTEXT0=0xffa6adc8
-# export SUBTEXT1=0xffbac2de
-#
-# export SURFACE0=0xff313244
-# export SURFACE1=0xff45475a
-# export SURFACE2=0xff585b70
-#
-# export OVERLAY0=0xff6c7086
-# export OVERLAY1=0xff7f849c
-# export OVERLAY2=0xff9399b2
-#
-# # Color Palette
-# export BLUE=0xff89b4fa
-# export LAVENDER=0xffb4befe
-# export SAPPHIRE=0xff74c7ec
-# export SKY=0xff89dceb
-# export TEAL=0xff94e2d5
-# export YELLOW=0xfff9e2af
-# export PEACH=0xfffab387
-# export MAROON=0xffeba0ac
-# export RED=0xfff38ba8
-# export MAUVE=0xffcba6f7
-# export PINK=0xfff5c2e7
-# export FLAMINGO=0xfff2cdcd
-# export ROSEWATER=0xfff5e0dc
-# export BLACK=0xff181825
-# export WHITE=0xffcdd6f4
-# export GREEN=0xffa6e3a1
-# export ORANGE=0xfffab387
-# export MAGENTA=0xffcba6f7
-# export GREY=0xff6c7086
-# export TRANSPARENT=0x00000000
-#
-# export RANDOM_CAT_COLOR=("$BLUE" "$LAVENDER" "$SAPPHIRE" "$SKY" "$TEAL" "$GREEN" "$YELLOW" "$PEACH" "$MAROON" "$RED" "$MAUVE" "$PINK" "$FLAMINGO" "$ROSEWATER")
-#
-# function getRandomCatColor() {
-#   echo "${RANDOM_CAT_COLOR[$RANDOM % ${#RANDOM_CAT_COLOR[@]}]}"
-# }
-#
-# # General bar colors
-# export BAR_COLOR=0xa01e1e2e
-# export ICON_COLOR=$WHITE  # Color of all icons
-# export LABEL_COLOR=$WHITE # Color of all labels
-# export BACKGROUND_1=0x90313244
-# export BACKGROUND_2=0x9045475a
-#
-# export POPUP_BACKGROUND_COLOR=0xff1e1e2e
-# export POPUP_BORDER_COLOR=$WHITE
-#
-# export SHADOW_COLOR=$BLACK
+# --- Base ---
+export INK_BACKGROUND=0xff1F1F28
+export INK_PANEL=0xff2A2A37
+export INK_HIGHLIGHT=0xff363646
+export INK_DIVIDER=0xff625e5a
+export INK_COMMENT=0xff727169
+export INK_FOREGROUND=0xffDCD7BA
+export INK_FOCUS=0xff938AA9
 
-# Kanagawa Paper Ink Theme
+# --- Surfaces (darkest first) ---
+export INK_CONTENT5=0xff0f0f15
+export INK_CONTENT4=0xff16161D
+export INK_CONTENT3=0xff181820
+export INK_CONTENT2=0xff1a1a22
+
+# --- Terminal palette (normal / bright) ---
+export INK_BLACK=0xff393836
+export INK_BLACK_BRIGHT=0xffaca9a4
+export INK_RED=0xffc4746e
+export INK_RED_BRIGHT=0xffcc928e
+export INK_GREEN=0xff699469
+export INK_GREEN_BRIGHT=0xff72a072
+export INK_YELLOW=0xffc4b28a
+export INK_YELLOW_BRIGHT=0xffd4c196
+export INK_BLUE_DEEP=0xff435965
+export INK_BLUE_BRIGHT=0xff698a9b
+export INK_MAGENTA=0xffa292a3
+export INK_MAGENTA_BRIGHT=0xffb4a7b5
+export INK_CYAN=0xff8ea49e
+export INK_CYAN_BRIGHT=0xff96ada7
+export INK_WHITE=0xffC8C093
+export INK_WHITE_BRIGHT=0xffd5cd9d
+
+# --- Accents ---
+export INK_BLUE=0xff658594   # accent1 / info
+export INK_ORANGE=0xffb6927b # accent2
+export INK_TEAL=0xff6A9589   # accent3
+export INK_SLATE=0xff7a8382  # accent4
+export INK_BROWN=0xff9d7665  # rainbow4
+export INK_SAGE=0xff737c73   # rainbow6
+export INK_PERIWINKLE=0xff949fb5 # rainbow7
 
 # ===================================================================
-# Kanagawa Paper Ink Color Palette
+# Generic names used by the sketchybar items/plugins
 # ===================================================================
-
-# --- Main Palette ---
-export KANAGAWA_FUJI_WHITE=0xffDCD7BA # Main text
-export KANAGAWA_OLD_WHITE=0xffC8C093  # Lighter text, branch names
-export KANAGAWA_SUMI_INK_1=0xff1F1F28 # Main background
-export KANAGAWA_SUMI_INK_2=0xff2A2A37 # Lighter background
-export KANAGAWA_SUMI_INK_3=0xff363646 # UI components, selection
-export KANAGAWA_SUMI_INK_0=0xff16161D # Darkest background, for shadows
-
-# --- Accent Colors (Paper Ink / Dragon palette) ---
-export KANAGAWA_DRAGON_YELLOW=0xffc4b28a # Primary accent (dragonYellow)
-export KANAGAWA_DRAGON_BLUE=0xff859fac   # Blue (dragonBlue2)
-export KANAGAWA_DRAGON_AQUA=0xff8ea49e  # Cyan (dragonAqua)
-export KANAGAWA_WAVE_AQUA=0xff6A9589    # Teal (waveAqua1)
-export KANAGAWA_DRAGON_GREEN=0xff699469 # Green (dragonGreen)
-export KANAGAWA_DRAGON_ORANGE=0xffb6927b # Orange (dragonOrange)
-export KANAGAWA_DRAGON_RED=0xffc4746e   # Red (dragonRed)
-export KANAGAWA_DRAGON_PINK=0xffa292a3  # Pink/Magenta (dragonPink)
-export KANAGAWA_DRAGON_VIOLET=0xff8992a7 # Violet (dragonViolet)
-export KANAGAWA_FUJI_GRAY=0xff727169   # Grey, for dimmed text
+export BLUE=$INK_BLUE
+export GREEN=$INK_GREEN
+export YELLOW=$INK_YELLOW
+export RED=$INK_RED
+export ORANGE=$INK_ORANGE
+export MAGENTA=$INK_MAGENTA
+export WHITE=$INK_FOREGROUND
+export GREY=$INK_COMMENT
 
 # ===================================================================
-# Mapping to Generic Variables for Sketchybar
-# ===================================================================
-# This section maps the Kanagawa palette to the variable names your
-# Sketchybar configuration scripts are likely to use.
-
-# --- Backgrounds ---
-export BASE=$KANAGAWA_SUMI_INK_1
-export MANTLE=$KANAGAWA_SUMI_INK_2
-export CRUST=$KANAGAWA_SUMI_INK_0
-
-# --- Foregrounds ---
-export TEXT=$KANAGAWA_FUJI_WHITE
-export SUBTEXT0=$KANAGAWA_OLD_WHITE
-export SUBTEXT1=$KANAGAWA_FUJI_GRAY
-
-# --- UI Surfaces ---
-export SURFACE0=$KANAGAWA_SUMI_INK_3
-export SURFACE1=0xff435965 # dragonBlue5
-export SURFACE2=0xff54546D
-
-# --- Overlays ---
-export OVERLAY0=0xff7a8382 # dragonGray3
-export OVERLAY1=0xff9e9b93 # dragonGray2
-export OVERLAY2=0xffa6a69c # dragonGray
-
-# --- Standard Accent Colors ---
-export BLUE=$KANAGAWA_DRAGON_BLUE
-export LAVENDER=$KANAGAWA_DRAGON_PINK
-export SAPPHIRE=$KANAGAWA_DRAGON_BLUE
-export SKY=$KANAGAWA_DRAGON_AQUA
-export TEAL=$KANAGAWA_WAVE_AQUA
-export GREEN=$KANAGAWA_DRAGON_GREEN
-export YELLOW=$KANAGAWA_DRAGON_YELLOW
-export PEACH=$KANAGAWA_DRAGON_ORANGE
-export MAROON=$KANAGAWA_DRAGON_RED
-export RED=$KANAGAWA_DRAGON_RED
-export MAUVE=$KANAGAWA_DRAGON_PINK
-export PINK=$KANAGAWA_DRAGON_PINK
-export ORANGE=$KANAGAWA_DRAGON_ORANGE
-export VIOLET=$KANAGAWA_DRAGON_VIOLET
-
-# --- System Colors ---
-export BLACK=$KANAGAWA_SUMI_INK_0
-export WHITE=$KANAGAWA_FUJI_WHITE
-export GREY=$KANAGAWA_FUJI_GRAY
-export TRANSPARENT=0x00000000
-
-# ===================================================================
-# Random Color Function
-# ===================================================================
-# Provides a random color from the accent palette for dynamic items.
-
-export RANDOM_KANAGAWA_COLOR=(
-  "$KANAGAWA_DRAGON_YELLOW"
-  "$KANAGAWA_DRAGON_BLUE"
-  "$KANAGAWA_DRAGON_AQUA"
-  "$KANAGAWA_WAVE_AQUA"
-  "$KANAGAWA_DRAGON_GREEN"
-  "$KANAGAWA_DRAGON_ORANGE"
-  "$KANAGAWA_DRAGON_RED"
-  "$KANAGAWA_DRAGON_PINK"
-  "$KANAGAWA_DRAGON_VIOLET"
-)
-
-function getRandomKanagawaColor() {
-  echo "${RANDOM_KANAGAWA_COLOR[$RANDOM % ${#RANDOM_KANAGAWA_COLOR[@]}]}"
-}
-
-# ===================================================================
-# General Bar and Item Colors
+# General bar and item colors
 # ===================================================================
 
-# Main bar color with transparency (0x8c = 55% opacity)
+# Bar background (0x8c = 55% opacity)
 export BAR_COLOR=0x8c1F1F28
 
 # Default icon and label colors
 export ICON_COLOR=$WHITE
 export LABEL_COLOR=$WHITE
 
-# Background colors for individual items with transparency (0x90 = 56% opacity)
-export BACKGROUND_1=0x90363646
-export BACKGROUND_2=0x9054546D
+# Item backgrounds (0x90 = 56% opacity)
+export BACKGROUND_1=0x90363646 # INK_HIGHLIGHT
+export BACKGROUND_2=0x90625e5a # INK_DIVIDER
 
-# Popup window colors
-export POPUP_BACKGROUND_COLOR=$KANAGAWA_SUMI_INK_2
-export POPUP_BORDER_COLOR=$KANAGAWA_DRAGON_YELLOW # Primary ink accent for border
-
-# Shadow color for popups and the bar
-export SHADOW_COLOR=$BLACK
+# Popup colors
+export POPUP_BACKGROUND_COLOR=$INK_PANEL
+export POPUP_BORDER_COLOR=$INK_YELLOW

@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "toothpick",
+  "description": "Connect, disconnect and toggle Bluetooth devices like AirPods, headphones, keyboards and mice, with favorite device shortcuts, on Mac and Windows.",
+  "author": {
+    "name": "VladCuciureanu"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/VladCuciureanu/Toothpick.git"
+}

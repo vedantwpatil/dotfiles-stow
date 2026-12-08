@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "remove-paywall",
-  "description": "Remove the paywall from the selected or clipboard URL.",
+  "description": "Remove paywalls from news articles by opening the selected, copied or current tab URL in a paywall removal service, with Freedium for Medium.",
   "author": {
     "name": "tegola"
   },
