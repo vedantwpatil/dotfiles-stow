@@ -1,0 +1,63 @@
+shell = "zsh"
+
+[templates]
+defer = "{{ hooks?.pre | nl }}{% for file in files %}zsh-defer source \"{{ file }}\"\n{% endfor %}{{ hooks?.post | nl }}"
+
+# 1. Must load first so `zsh-defer` is available for deferred plugins below.
+[plugins.zsh-defer]
+github = "romkatv/zsh-defer"
+
+# 2. Extra completions added to fpath before compinit runs.
+[plugins.zsh-completions]
+github = "zsh-users/zsh-completions"
+dir = "src"
+apply = ["fpath"]
+
+# 3. Single daily-cached compinit + background zcompile.
+[plugins.compinit]
+inline = '''
+autoload -Uz compinit
+() {
+  local compdump="${ZSH_COMPDUMP:-${ZDOTDIR:-$HOME}/.zcompdump}"
+  if [[ -n ${compdump}(#qN.mh+24) || ! -s "$compdump" ]]; then
+    compinit -d "$compdump"
+  else
+    compinit -C -d "$compdump"
+  fi
+  if [[ -s "$compdump" && ( ! -s "${compdump}.zwc" || "$compdump" -nt "${compdump}.zwc" ) ]]; then
+    zcompile "$compdump" &!
+  fi
+}
+'''
+
+# 4. fzf-tab must load after compinit and before autosuggestions / syntax highlighting.
+[plugins.fzf-tab]
+github = "Aloxaf/fzf-tab"
+
+# 5. Autosuggestions (synchronous, ~1.5 ms).
+[plugins.zsh-autosuggestions]
+github = "zsh-users/zsh-autosuggestions"
+
+# 6. Syntax highlighting must load strictly last among ZLE UI plugins (~10 ms).
+[plugins.fast-syntax-highlighting]
+github = "zdharma-continuum/fast-syntax-highlighting"
+
+# 7. Bun completions deferred after compinit (avoids _bun triggering an extra compinit).
+[plugins.bun-completions]
+inline = '[[ -s "$HOME/.bun/_bun" ]] && zsh-defer source "$HOME/.bun/_bun"'
+
+# 8. OMZ utilities (deferred in FIFO order; unbind Esc Esc in viins right after sudo loads).
+[plugins.ohmyzsh]
+github = "ohmyzsh/ohmyzsh"
+use = [
+  "plugins/extract/extract.plugin.zsh",
+  "plugins/sudo/sudo.plugin.zsh",
+  "plugins/web-search/web-search.plugin.zsh",
+]
+apply = ["defer"]
+hooks.post = 'zsh-defer bindkey -M viins -r "\e\e"'
+
+# 9. Alias reminder (deferred, ~14 ms saved on startup).
+[plugins.zsh-you-should-use]
+github = "MichaelAquilina/zsh-you-should-use"
+apply = ["defer"]

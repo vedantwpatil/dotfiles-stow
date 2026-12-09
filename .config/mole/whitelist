@@ -1,0 +1,43 @@
+# Mole Whitelist - Protected paths won't be deleted
+# mole_whitelist_format=2
+# Saved selections replace optional defaults; built-in safety protections still apply.
+# Add one pattern per line to keep items safe.
+
+# --- Mole optional defaults (preserved) ---
+$HOME/Library/Caches/ms-playwright
+$HOME/Library/Caches/camoufox*
+$HOME/Library/Caches/Cypress*
+$HOME/.gradle/caches/*
+$HOME/.gradle/daemon/*
+$HOME/.ollama/models/*
+$HOME/Library/Caches/com.nssurge.surge-mac/*
+$HOME/Library/Application Support/com.nssurge.surge-mac/*
+$HOME/Library/Caches/org.R-project.R/R/renv/*
+$HOME/Library/Caches/JetBrains*
+$HOME/Library/Caches/com.jetbrains.toolbox*
+$HOME/Library/Caches/tealdeer/tldr-pages
+$HOME/Library/Application Support/JetBrains*
+$HOME/Library/Caches/com.apple.finder
+$HOME/Library/Mobile Documents*
+FINDER_METADATA
+DS_STORE
+
+# --- Developer & shell caches ---
+$HOME/.npm/_cacache/*
+$HOME/Library/pnpm/store/*
+$HOME/.cache/node/corepack/*
+$HOME/.bun/install/cache/*
+$HOME/Library/Caches/pip/*
+$HOME/.cache/uv/*
+$HOME/Library/Caches/mise/*
+$HOME/.cargo/registry/cache/*
+$HOME/.rustup/downloads/*
+$HOME/Library/Caches/Homebrew/*
+$HOME/.cache/ruff/*
+$HOME/.cache/zig/*
+$HOME/Library/Caches/go-build/*
+$HOME/go/pkg/mod/*
+$HOME/.gem/ruby/*/cache/*.gem
+$HOME/.gem/specs/*
+$HOME/.zcompdump*
+/var/folders/1j/6fcwfwvd2_dfjtmfj1kp7bnm0000gn/C/clang/*

@@ -62,13 +62,4 @@ yabai -m rule --add app="^Spotify$" space=5
 # Top Bar
 yabai -m config external_bar all:46:0
 
-# Catpuccin Theme
-#borders order=above
-#active_color=0xffb7bdf8
-#inactive_color=0xff494d64
-#width=4.0 &
-
-# Kanagawa theme
-borders active_color=0xffdcd7ba 
-inactive_color=0xff9e9b93
-width=3.0 &
+# JankyBorders is managed via brew service (sh.brew.borders) using ~/.config/borders/bordersrc

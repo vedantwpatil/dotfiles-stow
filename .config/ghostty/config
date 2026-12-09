@@ -47,7 +47,7 @@ cursor-style-blink = false
 
 # Interaction
 mouse-hide-while-typing = true
-shell-integration-features = no-cursor,sudo,title
+shell-integration-features = no-cursor,sudo,title,ssh-terminfo
 
 # Keybinds
 keybind = global:cmd+grave_accent=toggle_quick_terminal

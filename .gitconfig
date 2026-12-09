@@ -1,28 +1,41 @@
 [user]
-	name = Vedant Patil
-	email = vedant.waman.patil@gmail.com
+  name = Vedant Patil
+  email = vedant.waman.patil@gmail.com
 [init]
-	defaultBranch = master
+  defaultBranch = master
 [core]
-  editor = nvim -u ~/.config/nvim/init-git.lua
-	autocrlf = input
-	excludesfile = /Users/vedantpatil/.gitignore_global
-	pager = delta
+  editor = nvim
+  autocrlf = input
+  pager = delta
+  fsmonitor = true
+  untrackedCache = true
+[feature]
+  manyFiles = true
 [filter "lfs"]
-	process = git-lfs filter-process
-	required = true
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
 [branch]
-	autoSetupMerge = simple
+  autoSetupMerge = simple
 [push]
-	default = upstream
+  default = upstream
+  autoSetupRemote = true
 [pull]
-	rebase = false
+  rebase = false
+[diff]
+  algorithm = histogram
+  colorMoved = default
+[rerere]
+  enabled = true
+[fetch]
+  prune = true
 [interactive]
-	diffFilter = delta --color-only
+  diffFilter = delta --color-only
 [delta]
-	navigate = true
-	side-by-side = false
+  navigate = true
+  side-by-side = false
 [merge]
-	conflictstyle = zdiff3
+  conflictstyle = zdiff3
+[alias]
+  dft = -c diff.external=difft diff
